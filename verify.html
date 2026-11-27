@@ -8,15 +8,17 @@
 <style>
   :root{ --ink:#1a1a1a; --sub:#555; --accent:#1F4E79; --ok:#2e7d32; --warn:#b23c00; --line:#d5d5d5; --band:#eef3f8; }
   *{ box-sizing:border-box; }
-  body{ margin:0; font-family:-apple-system,"Hiragino Sans","Yu Gothic",sans-serif; color:var(--ink); background:#f6f7f9; }
-  main{ max-width:520px; margin:0 auto; padding:20px 16px 40px; background:#fff; min-height:100vh; }
+  body{ margin:0; font-family:-apple-system,"Hiragino Sans","Yu Gothic","Noto Sans Thai",sans-serif; color:var(--ink); background:#f6f7f9; }
+  main{ max-width:520px; margin:0 auto; padding:16px 16px 40px; background:#fff; min-height:100vh; }
+  .lang{ display:flex; justify-content:flex-end; margin-bottom:8px; }
+  .lang select{ font-size:15px; padding:6px 8px; border:1px solid var(--line); border-radius:8px; background:#fff; }
   h1{ font-size:22px; color:var(--accent); margin:0 0 4px; }
-  .room{ font-size:15px; color:var(--sub); margin:0 0 16px; }
+  .room{ font-size:15px; color:var(--sub); margin:0 0 12px; }
   .step{ border:1px solid var(--line); border-radius:12px; padding:14px; margin:12px 0; }
   .step h2{ font-size:16px; margin:0 0 8px; color:var(--accent); }
-  .ml{ font-size:13px; color:var(--sub); line-height:1.6; margin:4px 0; }
+  .ml{ font-size:14px; color:var(--sub); line-height:1.6; margin:4px 0; }
   .band{ background:var(--band); border-radius:10px; padding:12px; margin:10px 0; }
-  .warn{ background:#fff2ec; border:1px solid #e59a6a; border-radius:10px; padding:12px; color:var(--warn); }
+  .warn{ background:#fff2ec; border:1px solid #e59a6a; border-radius:10px; padding:12px; color:var(--warn); line-height:1.6; }
   .okbox{ background:#edf7ee; border:1px solid #9ccc9f; border-radius:10px; padding:14px; color:var(--ok); font-weight:700; }
   input[type=text]{ width:100%; padding:12px; font-size:16px; border:1px solid #bbb; border-radius:8px; }
   button{ font-size:16px; padding:13px 16px; border:0; border-radius:10px; background:var(--accent); color:#fff; width:100%; margin-top:8px; }
@@ -30,88 +32,298 @@
 </head>
 <body>
 <main>
-  <h1>本人確認 / ID Verification</h1>
-  <p class="room" id="roomLine"></p>
-
-  <div id="intro" class="ml">
-    外国籍のお客様は、法令により宿泊者お一人ずつ、お顔とパスポートの撮影が必要です（約1分）。<br>
-    Japanese law requires each non-Japanese guest to photograph their face and passport (about 1 minute).
+  <div class="lang">
+    <select id="lang" aria-label="Language">
+      <option value="ja">日本語</option>
+      <option value="en">English</option>
+      <option value="zh-Hans">简体中文</option>
+      <option value="zh-Hant">繁體中文</option>
+      <option value="ko">한국어</option>
+      <option value="es">Español</option>
+      <option value="fr">Français</option>
+      <option value="de">Deutsch</option>
+      <option value="th">ไทย</option>
+    </select>
   </div>
 
-  <!-- 0. 宿のWi-Fiの確認 -->
+  <h1 data-i="title"></h1>
+  <p class="room" id="roomLine"></p>
+  <p class="ml" id="intro" data-i="intro"></p>
+
   <div class="step" id="stepCheck">
-    <h2>① 宿のWi-Fiの確認 / Hotel Wi-Fi check</h2>
-    <p class="ml" id="checkMsg">確認しています… / Checking…</p>
+    <h2 data-i="s1"></h2>
+    <p class="ml" id="checkMsg"></p>
     <div id="offsite" class="warn hidden">
-      宿のWi-Fiにつないでから、もう一度お試しください（モバイル回線・ほかのWi-Fiでは受け付けできません）。<br>
-      Please connect to the hotel Wi-Fi and try again (mobile data or other Wi-Fi cannot be accepted).
-      <div class="band">Wi-Fi：<span class="ssid" id="ssid"></span><br><span class="ml">パスワードはお部屋のWi-Fiカードをご覧ください / See the Wi-Fi card in your room for the password.</span></div>
-      <button id="retry">もう一度確認 / Check again</button>
+      <span data-i="offsite"></span>
+      <div class="band">Wi-Fi：<span class="ssid" id="ssid"></span><br><span class="ml" data-i="pw"></span></div>
+      <button id="retry" data-i="retry"></button>
     </div>
-    <div id="nocam" class="warn hidden">
-      このブラウザではカメラを使えません。Safari（iPhone）または Chrome（Android）でこのページを開いてください。<br>
-      This browser cannot use the camera. Please open this page in Safari (iPhone) or Chrome (Android).
-    </div>
+    <div id="nocam" class="warn hidden" data-i="nocam"></div>
   </div>
 
   <div id="form" class="hidden">
     <div class="step">
-      <h2>② 氏名 / Full name</h2>
-      <p class="ml">パスポートの表記どおりに / As shown in your passport</p>
+      <h2 data-i="s2"></h2>
+      <p class="ml" data-i="s2h"></p>
       <input type="text" id="name" autocomplete="off" placeholder="TARO YAMADA">
     </div>
 
     <div class="step">
-      <h2>③ お顔の撮影 / Your face</h2>
-      <p class="ml">カメラを起動して、その場で撮影してください / Start the camera and take a photo now.</p>
+      <h2 data-i="s3"></h2>
+      <p class="ml" data-i="s3h"></p>
       <video id="faceVideo" playsinline muted></video>
       <img id="faceShot" class="shot" alt="">
-      <button id="faceStart">📷 カメラを起動 / Start camera</button>
-      <button id="faceTake" class="hidden">撮影 / Take photo</button>
-      <button id="faceRetake" class="sub hidden">撮り直す / Retake</button>
+      <button id="faceStart" data-i="start"></button>
+      <button id="faceTake" class="hidden" data-i="take"></button>
+      <button id="faceRetake" class="sub hidden" data-i="retake"></button>
     </div>
 
     <div class="step">
-      <h2>④ パスポートの撮影 / Your passport</h2>
-      <p class="ml">写真のページ全体が写るように / The whole photo page, clearly readable.</p>
+      <h2 data-i="s4"></h2>
+      <p class="ml" data-i="s4h"></p>
       <video id="passVideo" playsinline muted></video>
       <img id="passShot" class="shot" alt="">
-      <button id="passStart">📷 カメラを起動 / Start camera</button>
-      <button id="passTake" class="hidden">撮影 / Take photo</button>
-      <button id="passRetake" class="sub hidden">撮り直す / Retake</button>
+      <button id="passStart" data-i="start"></button>
+      <button id="passTake" class="hidden" data-i="take"></button>
+      <button id="passRetake" class="sub hidden" data-i="retake"></button>
     </div>
 
-    <button id="submit" disabled>送信 / Submit</button>
+    <button id="submit" disabled data-i="submit"></button>
     <p class="ml" id="sendMsg"></p>
   </div>
 
   <div id="done" class="hidden">
-    <div class="okbox">確認できました。ありがとうございます。<br>Verified. Thank you.</div>
-    <p class="ml">同行の外国籍の方がいらっしゃる場合は、お一人ずつ続けてください。<br>If another non-Japanese guest is staying with you, please continue for each person.</p>
-    <button id="next">次の方 / Next guest</button>
+    <div class="okbox" data-i="done"></div>
+    <p class="ml" data-i="nextNote"></p>
+    <button id="next" data-i="next"></button>
   </div>
 
   <footer>
-    取得した画像は、住宅宿泊事業法に基づく本人確認・宿泊者名簿の目的でのみ、住宅宿泊管理業者（水野進矢／国土交通大臣(01)第F06176号）が保管（3年）し、その後削除します。<br>
-    Images are kept only for identity verification and the guest register required by Japan's Private Lodging Business Act (3 years, then deleted).<br>
+    <span data-i="privacy"></span><br>
     NOMAD松戸宿　+81 80-5989-3393
   </footer>
 </main>
 
 <script>
 (function () {
+  // 文言。対象は日本国籍ではないお客様なので、宿泊実績の多い国籍の言語をそろえる（2026-11 集計：韓・米・中・台・香港・加・英・豪・独・仏・タイ・メキシコほか）
+  var T = {
+    ja: {
+      title: '本人確認', room: 'お部屋', fromQR: 'お部屋のQRコードから開いてください。',
+      intro: '日本国籍ではないお客様は、法律によりお一人ずつ、お顔とパスポートの撮影が必要です（約1分）。',
+      s1: '① 宿のWi-Fiの確認', checking: '確認しています…', onsite: '✅ 宿のWi-Fiを確認しました',
+      offsite: '宿のWi-Fiにつないでから、もう一度お試しください（モバイル回線やほかのWi-Fiでは受け付けできません）。',
+      pw: 'パスワードはお部屋のWi-Fiカードをご覧ください。', retry: 'もう一度確認',
+      nocam: 'このブラウザではカメラを使えません。Safari（iPhone）またはChrome（Android）で開いてください。',
+      neterr: '通信エラーです。もう一度お試しください。',
+      s2: '② 氏名', s2h: 'パスポートの表記どおりに入力してください。',
+      s3: '③ お顔の撮影', s3h: 'カメラを起動して、その場で撮影してください。',
+      s4: '④ パスポートの撮影', s4h: '写真のページ全体がはっきり写るように撮影してください。',
+      start: '📷 カメラを起動', take: '撮影する', retake: '撮り直す',
+      camErr: 'カメラを使えませんでした。ブラウザの設定でカメラを許可してください。',
+      submit: '送信', sending: '送信中…',
+      subOff: '宿のWi-Fiに接続されていません。Wi-Fiにつないで、もう一度送信してください。',
+      subErr: '送信できませんでした。もう一度お試しください。',
+      done: '確認できました。ありがとうございます。',
+      nextNote: '同じお部屋に、ほかにも日本国籍ではない方がいる場合は、お一人ずつ続けてください。', next: '次の方',
+      privacy: '撮影した画像は、住宅宿泊事業法に基づく本人確認と宿泊者名簿のためだけに、住宅宿泊管理業者（水野進矢／国土交通大臣(01)第F06176号）が3年間保管し、その後削除します。'
+    },
+    en: {
+      title: 'ID Verification', room: 'Room', fromQR: 'Please open this page from the QR code in your room.',
+      intro: 'Japanese law requires each guest who is not a Japanese national to take a photo of their face and passport (about 1 minute).',
+      s1: '1. Hotel Wi-Fi check', checking: 'Checking…', onsite: '✅ Hotel Wi-Fi confirmed',
+      offsite: 'Please connect to the hotel Wi-Fi and try again. Mobile data or other Wi-Fi networks cannot be accepted.',
+      pw: 'The password is on the Wi-Fi card in your room.', retry: 'Check again',
+      nocam: 'This browser cannot use the camera. Please open this page in Safari (iPhone) or Chrome (Android).',
+      neterr: 'Network error. Please try again.',
+      s2: '2. Full name', s2h: 'Enter it exactly as shown in your passport.',
+      s3: '3. Photo of your face', s3h: 'Start the camera and take the photo now.',
+      s4: '4. Photo of your passport', s4h: 'Make sure the whole photo page is clear and readable.',
+      start: '📷 Start camera', take: 'Take photo', retake: 'Retake',
+      camErr: 'The camera could not be used. Please allow camera access in your browser settings.',
+      submit: 'Submit', sending: 'Sending…',
+      subOff: 'You are not on the hotel Wi-Fi. Please connect and submit again.',
+      subErr: 'Could not send. Please try again.',
+      done: 'Verified. Thank you!',
+      nextNote: 'If another guest in your room is not a Japanese national, please continue for each person.', next: 'Next guest',
+      privacy: "Your photos are kept only for identity verification and the guest register required by Japan's Private Lodging Business Act, by the registered management operator (Shinya Mizuno, MLIT Reg. No. (01) F06176), for 3 years and then deleted."
+    },
+    'zh-Hans': {
+      title: '身份确认', room: '房间', fromQR: '请通过房间内的二维码打开此页面。',
+      intro: '根据日本法律，非日本国籍的每位住客都需要拍摄面部和护照照片（约1分钟）。',
+      s1: '① 确认住宿Wi-Fi', checking: '正在确认…', onsite: '✅ 已确认住宿Wi-Fi',
+      offsite: '请连接住宿的Wi-Fi后再试一次。移动数据或其他Wi-Fi无法受理。',
+      pw: '密码请查看房间内的Wi-Fi卡片。', retry: '再次确认',
+      nocam: '此浏览器无法使用相机。请用Safari（iPhone）或Chrome（安卓）打开此页面。',
+      neterr: '网络错误，请重试。',
+      s2: '② 姓名', s2h: '请按照护照上的写法输入。',
+      s3: '③ 拍摄面部', s3h: '请启动相机，当场拍摄。',
+      s4: '④ 拍摄护照', s4h: '请拍摄完整、清晰的护照照片页。',
+      start: '📷 启动相机', take: '拍照', retake: '重拍',
+      camErr: '无法使用相机。请在浏览器设置中允许使用相机。',
+      submit: '提交', sending: '正在提交…',
+      subOff: '未连接住宿Wi-Fi。请连接Wi-Fi后再次提交。',
+      subErr: '提交失败，请重试。',
+      done: '确认完成，谢谢！',
+      nextNote: '如同一房间还有其他非日本国籍的住客，请逐一继续操作。', next: '下一位',
+      privacy: '照片仅用于日本《住宅宿泊事业法》规定的身份确认和住客名册，由住宅宿泊管理业者（水野进矢／国土交通大臣(01)第F06176号）保管3年后删除。'
+    },
+    'zh-Hant': {
+      title: '身分確認', room: '房間', fromQR: '請透過房間內的QR碼開啟此頁面。',
+      intro: '依照日本法律，非日本國籍的每位房客都需要拍攝臉部和護照照片（約1分鐘）。',
+      s1: '① 確認住宿Wi-Fi', checking: '確認中…', onsite: '✅ 已確認住宿Wi-Fi',
+      offsite: '請連上住宿的Wi-Fi後再試一次。行動網路或其他Wi-Fi無法受理。',
+      pw: '密碼請參閱房間內的Wi-Fi卡。', retry: '再次確認',
+      nocam: '此瀏覽器無法使用相機。請以Safari（iPhone）或Chrome（Android）開啟此頁面。',
+      neterr: '網路錯誤，請再試一次。',
+      s2: '② 姓名', s2h: '請依照護照上的拼寫輸入。',
+      s3: '③ 拍攝臉部', s3h: '請開啟相機，當場拍攝。',
+      s4: '④ 拍攝護照', s4h: '請拍攝完整、清晰的護照照片頁。',
+      start: '📷 開啟相機', take: '拍照', retake: '重拍',
+      camErr: '無法使用相機。請在瀏覽器設定中允許使用相機。',
+      submit: '送出', sending: '送出中…',
+      subOff: '尚未連上住宿Wi-Fi。請連上Wi-Fi後再次送出。',
+      subErr: '無法送出，請再試一次。',
+      done: '確認完成，謝謝！',
+      nextNote: '如同房間還有其他非日本國籍的房客，請逐一繼續操作。', next: '下一位',
+      privacy: '照片僅用於日本《住宅宿泊事業法》規定的身分確認與住宿者名冊，由住宅宿泊管理業者（水野進矢／國土交通大臣(01)第F06176號）保管3年後刪除。'
+    },
+    ko: {
+      title: '본인 확인', room: '객실', fromQR: '객실에 있는 QR 코드로 이 페이지를 열어 주세요.',
+      intro: '일본 법률에 따라 일본 국적이 아닌 투숙객은 한 분씩 얼굴과 여권 사진을 촬영해야 합니다(약 1분).',
+      s1: '① 숙소 Wi-Fi 확인', checking: '확인 중…', onsite: '✅ 숙소 Wi-Fi가 확인되었습니다',
+      offsite: '숙소 Wi-Fi에 연결한 후 다시 시도해 주세요. 모바일 데이터나 다른 Wi-Fi로는 접수할 수 없습니다.',
+      pw: '비밀번호는 객실의 Wi-Fi 카드를 확인해 주세요.', retry: '다시 확인',
+      nocam: '이 브라우저에서는 카메라를 사용할 수 없습니다. Safari(iPhone) 또는 Chrome(Android)에서 열어 주세요.',
+      neterr: '통신 오류입니다. 다시 시도해 주세요.',
+      s2: '② 성명', s2h: '여권에 표기된 그대로 입력해 주세요.',
+      s3: '③ 얼굴 촬영', s3h: '카메라를 켜고 그 자리에서 촬영해 주세요.',
+      s4: '④ 여권 촬영', s4h: '사진이 있는 면 전체가 선명하게 나오도록 촬영해 주세요.',
+      start: '📷 카메라 켜기', take: '촬영', retake: '다시 촬영',
+      camErr: '카메라를 사용할 수 없습니다. 브라우저 설정에서 카메라를 허용해 주세요.',
+      submit: '보내기', sending: '보내는 중…',
+      subOff: '숙소 Wi-Fi에 연결되어 있지 않습니다. Wi-Fi에 연결한 후 다시 보내 주세요.',
+      subErr: '보내지 못했습니다. 다시 시도해 주세요.',
+      done: '확인되었습니다. 감사합니다!',
+      nextNote: '같은 객실에 일본 국적이 아닌 분이 더 계시면 한 분씩 계속 진행해 주세요.', next: '다음 분',
+      privacy: '촬영한 사진은 일본 「주택숙박사업법」에 따른 본인 확인 및 숙박자 명부 목적으로만 주택숙박관리업자(미즈노 신야／국토교통대신(01)제F06176호)가 3년간 보관한 후 삭제합니다.'
+    },
+    es: {
+      title: 'Verificación de identidad', room: 'Habitación', fromQR: 'Abra esta página desde el código QR de su habitación.',
+      intro: 'Por ley, en Japón cada huésped que no tenga nacionalidad japonesa debe tomarse una foto de la cara y del pasaporte (aprox. 1 minuto).',
+      s1: '1. Comprobación del Wi-Fi del alojamiento', checking: 'Comprobando…', onsite: '✅ Wi-Fi del alojamiento confirmado',
+      offsite: 'Conéctese al Wi-Fi del alojamiento e inténtelo de nuevo. No se aceptan datos móviles ni otras redes Wi-Fi.',
+      pw: 'La contraseña está en la tarjeta de Wi-Fi de su habitación.', retry: 'Comprobar de nuevo',
+      nocam: 'Este navegador no puede usar la cámara. Abra esta página en Safari (iPhone) o Chrome (Android).',
+      neterr: 'Error de conexión. Inténtelo de nuevo.',
+      s2: '2. Nombre completo', s2h: 'Escríbalo tal como aparece en su pasaporte.',
+      s3: '3. Foto de su cara', s3h: 'Active la cámara y tome la foto ahora.',
+      s4: '4. Foto de su pasaporte', s4h: 'Asegúrese de que toda la página de la foto se vea clara.',
+      start: '📷 Activar cámara', take: 'Tomar foto', retake: 'Repetir',
+      camErr: 'No se pudo usar la cámara. Permita el acceso a la cámara en la configuración del navegador.',
+      submit: 'Enviar', sending: 'Enviando…',
+      subOff: 'No está conectado al Wi-Fi del alojamiento. Conéctese y envíe de nuevo.',
+      subErr: 'No se pudo enviar. Inténtelo de nuevo.',
+      done: 'Verificación completada. ¡Gracias!',
+      nextNote: 'Si hay otro huésped sin nacionalidad japonesa en su habitación, continúe con cada persona.', next: 'Siguiente huésped',
+      privacy: 'Las fotos se conservan solo para la verificación de identidad y el registro de huéspedes que exige la Ley de Alojamiento Privado de Japón, a cargo del gestor registrado (Shinya Mizuno, n.º de registro MLIT (01) F06176), durante 3 años y luego se eliminan.'
+    },
+    fr: {
+      title: "Vérification d'identité", room: 'Chambre', fromQR: 'Veuillez ouvrir cette page à partir du QR code de votre chambre.',
+      intro: "La loi japonaise exige que chaque voyageur qui n'a pas la nationalité japonaise prenne une photo de son visage et de son passeport (environ 1 minute).",
+      s1: "1. Vérification du Wi-Fi de l'hébergement", checking: 'Vérification…', onsite: "✅ Wi-Fi de l'hébergement confirmé",
+      offsite: "Connectez-vous au Wi-Fi de l'hébergement et réessayez. Les données mobiles et les autres réseaux Wi-Fi ne sont pas acceptés.",
+      pw: 'Le mot de passe figure sur la carte Wi-Fi de votre chambre.', retry: 'Vérifier à nouveau',
+      nocam: "Ce navigateur ne peut pas utiliser l'appareil photo. Ouvrez cette page dans Safari (iPhone) ou Chrome (Android).",
+      neterr: 'Erreur de connexion. Veuillez réessayer.',
+      s2: '2. Nom complet', s2h: 'Saisissez-le exactement comme sur votre passeport.',
+      s3: '3. Photo de votre visage', s3h: "Activez l'appareil photo et prenez la photo maintenant.",
+      s4: '4. Photo de votre passeport', s4h: 'Toute la page avec la photo doit être nette et lisible.',
+      start: "📷 Activer l'appareil photo", take: 'Prendre la photo', retake: 'Reprendre',
+      camErr: "Impossible d'utiliser l'appareil photo. Autorisez l'accès à l'appareil photo dans les réglages du navigateur.",
+      submit: 'Envoyer', sending: 'Envoi…',
+      subOff: "Vous n'êtes pas connecté au Wi-Fi de l'hébergement. Connectez-vous et renvoyez.",
+      subErr: "L'envoi a échoué. Veuillez réessayer.",
+      done: 'Vérification terminée. Merci !',
+      nextNote: "Si un autre voyageur de votre chambre n'a pas la nationalité japonaise, continuez pour chaque personne.", next: 'Personne suivante',
+      privacy: "Les photos sont conservées uniquement pour la vérification d'identité et le registre des voyageurs exigés par la loi japonaise sur l'hébergement privé, par le gestionnaire agréé (Shinya Mizuno, n° d'enregistrement MLIT (01) F06176), pendant 3 ans, puis supprimées."
+    },
+    de: {
+      title: 'Identitätsprüfung', room: 'Zimmer', fromQR: 'Bitte öffnen Sie diese Seite über den QR-Code in Ihrem Zimmer.',
+      intro: 'Nach japanischem Recht muss jeder Gast ohne japanische Staatsangehörigkeit ein Foto von Gesicht und Reisepass aufnehmen (ca. 1 Minute).',
+      s1: '1. WLAN der Unterkunft prüfen', checking: 'Wird geprüft…', onsite: '✅ WLAN der Unterkunft bestätigt',
+      offsite: 'Bitte verbinden Sie sich mit dem WLAN der Unterkunft und versuchen Sie es erneut. Mobile Daten oder andere WLANs werden nicht akzeptiert.',
+      pw: 'Das Passwort steht auf der WLAN-Karte in Ihrem Zimmer.', retry: 'Erneut prüfen',
+      nocam: 'Dieser Browser kann die Kamera nicht verwenden. Bitte öffnen Sie die Seite in Safari (iPhone) oder Chrome (Android).',
+      neterr: 'Verbindungsfehler. Bitte erneut versuchen.',
+      s2: '2. Vollständiger Name', s2h: 'Genau wie im Reisepass angegeben.',
+      s3: '3. Foto Ihres Gesichts', s3h: 'Starten Sie die Kamera und machen Sie das Foto jetzt.',
+      s4: '4. Foto Ihres Reisepasses', s4h: 'Die gesamte Seite mit dem Foto muss gut lesbar sein.',
+      start: '📷 Kamera starten', take: 'Foto aufnehmen', retake: 'Neu aufnehmen',
+      camErr: 'Die Kamera konnte nicht verwendet werden. Bitte erlauben Sie den Kamerazugriff in den Browsereinstellungen.',
+      submit: 'Senden', sending: 'Wird gesendet…',
+      subOff: 'Sie sind nicht mit dem WLAN der Unterkunft verbunden. Bitte verbinden und erneut senden.',
+      subErr: 'Senden fehlgeschlagen. Bitte erneut versuchen.',
+      done: 'Bestätigt. Vielen Dank!',
+      nextNote: 'Wenn ein weiterer Gast in Ihrem Zimmer keine japanische Staatsangehörigkeit hat, fahren Sie bitte für jede Person fort.', next: 'Nächster Gast',
+      privacy: 'Die Fotos werden nur für die Identitätsprüfung und das Gästeregister nach dem japanischen Gesetz über private Unterkünfte vom registrierten Verwalter (Shinya Mizuno, MLIT-Reg.-Nr. (01) F06176) 3 Jahre lang aufbewahrt und danach gelöscht.'
+    },
+    th: {
+      title: 'ยืนยันตัวตน', room: 'ห้อง', fromQR: 'กรุณาเปิดหน้านี้จากคิวอาร์โค้ดในห้องของคุณ',
+      intro: 'ตามกฎหมายญี่ปุ่น ผู้เข้าพักที่ไม่ได้ถือสัญชาติญี่ปุ่นทุกคนต้องถ่ายรูปใบหน้าและหนังสือเดินทาง (ประมาณ 1 นาที)',
+      s1: '① ตรวจสอบ Wi-Fi ของที่พัก', checking: 'กำลังตรวจสอบ…', onsite: '✅ ยืนยัน Wi-Fi ของที่พักแล้ว',
+      offsite: 'กรุณาเชื่อมต่อ Wi-Fi ของที่พักแล้วลองอีกครั้ง ไม่สามารถใช้อินเทอร์เน็ตมือถือหรือ Wi-Fi อื่นได้',
+      pw: 'รหัสผ่านอยู่บนการ์ด Wi-Fi ในห้องของคุณ', retry: 'ตรวจสอบอีกครั้ง',
+      nocam: 'เบราว์เซอร์นี้ใช้กล้องไม่ได้ กรุณาเปิดหน้านี้ด้วย Safari (iPhone) หรือ Chrome (Android)',
+      neterr: 'เกิดข้อผิดพลาดในการเชื่อมต่อ กรุณาลองอีกครั้ง',
+      s2: '② ชื่อ-นามสกุล', s2h: 'กรอกให้ตรงตามหนังสือเดินทาง',
+      s3: '③ ถ่ายรูปใบหน้า', s3h: 'เปิดกล้องแล้วถ่ายรูปทันที',
+      s4: '④ ถ่ายรูปหนังสือเดินทาง', s4h: 'ถ่ายให้เห็นหน้าที่มีรูปถ่ายครบและชัดเจน',
+      start: '📷 เปิดกล้อง', take: 'ถ่ายรูป', retake: 'ถ่ายใหม่',
+      camErr: 'ไม่สามารถใช้กล้องได้ กรุณาอนุญาตการใช้กล้องในการตั้งค่าเบราว์เซอร์',
+      submit: 'ส่ง', sending: 'กำลังส่ง…',
+      subOff: 'คุณไม่ได้เชื่อมต่อ Wi-Fi ของที่พัก กรุณาเชื่อมต่อแล้วส่งอีกครั้ง',
+      subErr: 'ส่งไม่สำเร็จ กรุณาลองอีกครั้ง',
+      done: 'ยืนยันเรียบร้อยแล้ว ขอบคุณ',
+      nextNote: 'หากมีผู้เข้าพักคนอื่นในห้องที่ไม่ได้ถือสัญชาติญี่ปุ่น กรุณาทำต่อทีละคน', next: 'คนถัดไป',
+      privacy: 'รูปถ่ายจะถูกเก็บไว้เพื่อการยืนยันตัวตนและทะเบียนผู้เข้าพักตามกฎหมายธุรกิจที่พักส่วนบุคคลของญี่ปุ่นเท่านั้น โดยผู้จัดการที่ได้รับการจดทะเบียน (Shinya Mizuno หมายเลขทะเบียน MLIT (01) F06176) เป็นเวลา 3 ปี แล้วจึงลบทิ้ง'
+    }
+  };
+  var HTML_LANG = { ja: 'ja', en: 'en', 'zh-Hans': 'zh-Hans', 'zh-Hant': 'zh-Hant', ko: 'ko', es: 'es', fr: 'fr', de: 'de', th: 'th' };
+
+  function pickLang() {
+    var q = new URLSearchParams(location.search).get('lang');
+    if (q && T[q]) return q;
+    var list = navigator.languages || [navigator.language || 'en'];
+    for (var i = 0; i < list.length; i++) {
+      var l = String(list[i]).toLowerCase();
+      if (/^zh-(tw|hk|mo)|^zh-hant/.test(l)) return 'zh-Hant';
+      if (/^zh/.test(l)) return 'zh-Hans';
+      var base = l.split('-')[0];
+      if (T[base]) return base;
+    }
+    return 'en';
+  }
+  var L = pickLang();
+  var t = function (k) { return (T[L] && T[L][k]) || T.en[k]; };
+
   var SSID = { TF101: 'NomadTakefive101', TF201: 'NomadTakeFive405', TF301: 'Nomadkoyama', TF302: 'Nomadkoyama', TF305: 'Nomadkoyama', TF306: 'Nomadkoyama' };
   var room = (new URLSearchParams(location.search).get('room') || '').toUpperCase();
   var $ = function (id) { return document.getElementById(id); };
   var show = function (id, on) { $(id).classList.toggle('hidden', !on); };
-  var geo = null, face = null, pass = null, shotAt = {};
+  var geo = null, face = null, pass = null, shotAt = {}, state = 'checking';
 
-  if (!SSID[room]) {
-    $('roomLine').textContent = 'お部屋のQRコードから開いてください / Please open this page from the QR code in your room.';
-    $('stepCheck').classList.add('hidden'); $('intro').classList.add('hidden');
-    return;
+  function apply() {
+    document.documentElement.lang = HTML_LANG[L];
+    $('lang').value = L;
+    document.querySelectorAll('[data-i]').forEach(function (el) { el.textContent = t(el.getAttribute('data-i')); });
+    $('roomLine').textContent = SSID[room] ? t('room') + '：' + room.slice(2) : t('fromQR');
+    $('checkMsg').textContent = state === 'checking' ? t('checking') : state === 'onsite' ? t('onsite') : '';
   }
-  $('roomLine').textContent = 'お部屋 / Room：' + room.slice(2);
+  $('lang').addEventListener('change', function () { L = this.value; apply(); });
+  apply();
+
+  if (!SSID[room]) { show('stepCheck', false); show('intro', false); return; }
   $('ssid').textContent = SSID[room];
 
   function api(body) {
@@ -132,23 +344,23 @@
 
   function check() {
     show('offsite', false);
-    $('checkMsg').textContent = '確認しています… / Checking…';
+    state = 'checking'; $('checkMsg').textContent = t('checking');
     if (!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia)) {
-      $('checkMsg').textContent = ''; show('nocam', true); return;
+      state = ''; $('checkMsg').textContent = ''; show('nocam', true); return;
     }
     getGeo().then(function (g) {
       geo = g;
       return api({ action: 'check', geo: g });
     }).then(function (res) {
       if (res.ok && res.onsite) {
-        $('checkMsg').textContent = '✅ 宿のWi-Fiを確認しました / Hotel Wi-Fi confirmed';
+        state = 'onsite'; $('checkMsg').textContent = t('onsite');
         show('form', true);
       } else {
-        $('checkMsg').textContent = '';
+        state = ''; $('checkMsg').textContent = '';
         show('offsite', true);
       }
     }).catch(function () {
-      $('checkMsg').textContent = '通信エラーです。もう一度お試しください / Network error. Please try again.';
+      state = ''; $('checkMsg').textContent = t('neterr');
       show('offsite', true);
     });
   }
@@ -156,7 +368,7 @@
   // その場のカメラ撮影だけを受け付ける（保存済みの写真は選べない）
   function camera(prefix, facing, setter) {
     var video = $(prefix + 'Video'), img = $(prefix + 'Shot'), stream = null;
-    function stop() { if (stream) { stream.getTracks().forEach(function (t) { t.stop(); }); stream = null; } }
+    function stop() { if (stream) { stream.getTracks().forEach(function (tr) { tr.stop(); }); stream = null; } }
     function start() {
       navigator.mediaDevices.getUserMedia({ video: { facingMode: facing, width: { ideal: 1920 } }, audio: false })
         .then(function (s) {
@@ -164,9 +376,7 @@
           return video.play();
         }).then(function () {
           show(prefix + 'Start', false); show(prefix + 'Take', true); show(prefix + 'Retake', false);
-        }).catch(function () {
-          alert('カメラを使えませんでした。ブラウザの設定でカメラを許可してください。\nCamera access was blocked. Please allow camera access in your browser settings.');
-        });
+        }).catch(function () { alert(t('camErr')); });
     }
     $(prefix + 'Start').onclick = start;
     $(prefix + 'Retake').onclick = function () { setter(null); refresh(); start(); };
@@ -192,21 +402,18 @@
 
   $('submit').onclick = function () {
     var btn = this; btn.disabled = true;
-    $('sendMsg').textContent = '送信中… / Sending…';
+    $('sendMsg').textContent = t('sending');
     api({ action: 'submit', name: $('name').value.trim(), face: face, passport: pass, geo: geo,
-          capturedAt: 'face ' + (shotAt.face || '') + ' / passport ' + (shotAt.pass || '') })
+          capturedAt: 'face ' + (shotAt.face || '') + ' / passport ' + (shotAt.pass || '') + ' / lang ' + L })
       .then(function (res) {
         if (res.ok) {
           show('form', false); show('stepCheck', false); show('done', true); $('sendMsg').textContent = '';
-        } else if (res.error === 'offsite') {
-          $('sendMsg').textContent = '宿のWi-Fiに接続されていません。Wi-Fiにつないで、もう一度送信してください。/ Not on the hotel Wi-Fi. Please connect and submit again.';
-          btn.disabled = false;
         } else {
-          $('sendMsg').textContent = '送信できませんでした。もう一度お試しください。/ Could not send. Please try again.';
+          $('sendMsg').textContent = res.error === 'offsite' ? t('subOff') : t('subErr');
           btn.disabled = false;
         }
       }).catch(function () {
-        $('sendMsg').textContent = '通信エラーです。もう一度お試しください。/ Network error. Please try again.';
+        $('sendMsg').textContent = t('neterr');
         btn.disabled = false;
       });
   };
