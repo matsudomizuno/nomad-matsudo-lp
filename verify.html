@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>本人確認 / ID Verification | NOMAD松戸宿</title>
+<style>
+  :root{ --ink:#1a1a1a; --sub:#555; --accent:#1F4E79; --ok:#2e7d32; --warn:#b23c00; --line:#d5d5d5; --band:#eef3f8; }
+  *{ box-sizing:border-box; }
+  body{ margin:0; font-family:-apple-system,"Hiragino Sans","Yu Gothic",sans-serif; color:var(--ink); background:#f6f7f9; }
+  main{ max-width:520px; margin:0 auto; padding:20px 16px 40px; background:#fff; min-height:100vh; }
+  h1{ font-size:22px; color:var(--accent); margin:0 0 4px; }
+  .room{ font-size:15px; color:var(--sub); margin:0 0 16px; }
+  .step{ border:1px solid var(--line); border-radius:12px; padding:14px; margin:12px 0; }
+  .step h2{ font-size:16px; margin:0 0 8px; color:var(--accent); }
+  .ml{ font-size:13px; color:var(--sub); line-height:1.6; margin:4px 0; }
+  .band{ background:var(--band); border-radius:10px; padding:12px; margin:10px 0; }
+  .warn{ background:#fff2ec; border:1px solid #e59a6a; border-radius:10px; padding:12px; color:var(--warn); }
+  .okbox{ background:#edf7ee; border:1px solid #9ccc9f; border-radius:10px; padding:14px; color:var(--ok); font-weight:700; }
+  input[type=text]{ width:100%; padding:12px; font-size:16px; border:1px solid #bbb; border-radius:8px; }
+  button{ font-size:16px; padding:13px 16px; border:0; border-radius:10px; background:var(--accent); color:#fff; width:100%; margin-top:8px; }
+  button.sub{ background:#fff; color:var(--accent); border:1px solid var(--accent); }
+  button:disabled{ background:#9e9e9e; color:#fff; border:0; }
+  video, img.shot{ width:100%; border-radius:10px; background:#000; margin-top:8px; display:none; }
+  .hidden{ display:none; }
+  .ssid{ font-weight:700; font-size:17px; }
+  footer{ margin-top:24px; font-size:12px; color:var(--sub); line-height:1.7; }
+</style>
+</head>
+<body>
+<main>
+  <h1>本人確認 / ID Verification</h1>
+  <p class="room" id="roomLine"></p>
+
+  <div id="intro" class="ml">
+    外国籍のお客様は、法令により宿泊者お一人ずつ、お顔とパスポートの撮影が必要です（約1分）。<br>
+    Japanese law requires each non-Japanese guest to photograph their face and passport (about 1 minute).
+  </div>
+
+  <!-- 0. 宿のWi-Fiの確認 -->
+  <div class="step" id="stepCheck">
+    <h2>① 宿のWi-Fiの確認 / Hotel Wi-Fi check</h2>
+    <p class="ml" id="checkMsg">確認しています… / Checking…</p>
+    <div id="offsite" class="warn hidden">
+      宿のWi-Fiにつないでから、もう一度お試しください（モバイル回線・ほかのWi-Fiでは受け付けできません）。<br>
+      Please connect to the hotel Wi-Fi and try again (mobile data or other Wi-Fi cannot be accepted).
+      <div class="band">Wi-Fi：<span class="ssid" id="ssid"></span><br><span class="ml">パスワードはお部屋のWi-Fiカードをご覧ください / See the Wi-Fi card in your room for the password.</span></div>
+      <button id="retry">もう一度確認 / Check again</button>
+    </div>
+    <div id="nocam" class="warn hidden">
+      このブラウザではカメラを使えません。Safari（iPhone）または Chrome（Android）でこのページを開いてください。<br>
+      This browser cannot use the camera. Please open this page in Safari (iPhone) or Chrome (Android).
+    </div>
+  </div>
+
+  <div id="form" class="hidden">
+    <div class="step">
+      <h2>② 氏名 / Full name</h2>
+      <p class="ml">パスポートの表記どおりに / As shown in your passport</p>
+      <input type="text" id="name" autocomplete="off" placeholder="TARO YAMADA">
+    </div>
+
+    <div class="step">
+      <h2>③ お顔の撮影 / Your face</h2>
+      <p class="ml">カメラを起動して、その場で撮影してください / Start the camera and take a photo now.</p>
+      <video id="faceVideo" playsinline muted></video>
+      <img id="faceShot" class="shot" alt="">
+      <button id="faceStart">📷 カメラを起動 / Start camera</button>
+      <button id="faceTake" class="hidden">撮影 / Take photo</button>
+      <button id="faceRetake" class="sub hidden">撮り直す / Retake</button>
+    </div>
+
+    <div class="step">
+      <h2>④ パスポートの撮影 / Your passport</h2>
+      <p class="ml">写真のページ全体が写るように / The whole photo page, clearly readable.</p>
+      <video id="passVideo" playsinline muted></video>
+      <img id="passShot" class="shot" alt="">
+      <button id="passStart">📷 カメラを起動 / Start camera</button>
+      <button id="passTake" class="hidden">撮影 / Take photo</button>
+      <button id="passRetake" class="sub hidden">撮り直す / Retake</button>
+    </div>
+
+    <button id="submit" disabled>送信 / Submit</button>
+    <p class="ml" id="sendMsg"></p>
+  </div>
+
+  <div id="done" class="hidden">
+    <div class="okbox">確認できました。ありがとうございます。<br>Verified. Thank you.</div>
+    <p class="ml">同行の外国籍の方がいらっしゃる場合は、お一人ずつ続けてください。<br>If another non-Japanese guest is staying with you, please continue for each person.</p>
+    <button id="next">次の方 / Next guest</button>
+  </div>
+
+  <footer>
+    取得した画像は、住宅宿泊事業法に基づく本人確認・宿泊者名簿の目的でのみ、住宅宿泊管理業者（水野進矢／国土交通大臣(01)第F06176号）が保管（3年）し、その後削除します。<br>
+    Images are kept only for identity verification and the guest register required by Japan's Private Lodging Business Act (3 years, then deleted).<br>
+    NOMAD松戸宿　+81 80-5989-3393
+  </footer>
+</main>
+
+<script>
+(function () {
+  var SSID = { TF101: 'NomadTakefive101', TF201: 'NomadTakeFive405', TF301: 'Nomadkoyama', TF302: 'Nomadkoyama', TF305: 'Nomadkoyama', TF306: 'Nomadkoyama' };
+  var room = (new URLSearchParams(location.search).get('room') || '').toUpperCase();
+  var $ = function (id) { return document.getElementById(id); };
+  var show = function (id, on) { $(id).classList.toggle('hidden', !on); };
+  var geo = null, face = null, pass = null, shotAt = {};
+
+  if (!SSID[room]) {
+    $('roomLine').textContent = 'お部屋のQRコードから開いてください / Please open this page from the QR code in your room.';
+    $('stepCheck').classList.add('hidden'); $('intro').classList.add('hidden');
+    return;
+  }
+  $('roomLine').textContent = 'お部屋 / Room：' + room.slice(2);
+  $('ssid').textContent = SSID[room];
+
+  function api(body) {
+    body.room = room;
+    return fetch('/api/verify', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
+      .then(function (r) { return r.json(); });
+  }
+
+  function getGeo() {
+    return new Promise(function (resolve) {
+      if (!navigator.geolocation) return resolve(null);
+      navigator.geolocation.getCurrentPosition(
+        function (p) { resolve({ lat: p.coords.latitude, lng: p.coords.longitude, acc: p.coords.accuracy }); },
+        function () { resolve(null); },
+        { enableHighAccuracy: true, timeout: 8000, maximumAge: 0 });
+    });
+  }
+
+  function check() {
+    show('offsite', false);
+    $('checkMsg').textContent = '確認しています… / Checking…';
+    if (!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia)) {
+      $('checkMsg').textContent = ''; show('nocam', true); return;
+    }
+    getGeo().then(function (g) {
+      geo = g;
+      return api({ action: 'check', geo: g });
+    }).then(function (res) {
+      if (res.ok && res.onsite) {
+        $('checkMsg').textContent = '✅ 宿のWi-Fiを確認しました / Hotel Wi-Fi confirmed';
+        show('form', true);
+      } else {
+        $('checkMsg').textContent = '';
+        show('offsite', true);
+      }
+    }).catch(function () {
+      $('checkMsg').textContent = '通信エラーです。もう一度お試しください / Network error. Please try again.';
+      show('offsite', true);
+    });
+  }
+
+  // その場のカメラ撮影だけを受け付ける（保存済みの写真は選べない）
+  function camera(prefix, facing, setter) {
+    var video = $(prefix + 'Video'), img = $(prefix + 'Shot'), stream = null;
+    function stop() { if (stream) { stream.getTracks().forEach(function (t) { t.stop(); }); stream = null; } }
+    function start() {
+      navigator.mediaDevices.getUserMedia({ video: { facingMode: facing, width: { ideal: 1920 } }, audio: false })
+        .then(function (s) {
+          stream = s; video.srcObject = s; video.style.display = 'block'; img.style.display = 'none';
+          return video.play();
+        }).then(function () {
+          show(prefix + 'Start', false); show(prefix + 'Take', true); show(prefix + 'Retake', false);
+        }).catch(function () {
+          alert('カメラを使えませんでした。ブラウザの設定でカメラを許可してください。\nCamera access was blocked. Please allow camera access in your browser settings.');
+        });
+    }
+    $(prefix + 'Start').onclick = start;
+    $(prefix + 'Retake').onclick = function () { setter(null); refresh(); start(); };
+    $(prefix + 'Take').onclick = function () {
+      var w = video.videoWidth, h = video.videoHeight, s = Math.min(1, 1600 / Math.max(w, h));
+      var c = document.createElement('canvas'); c.width = Math.round(w * s); c.height = Math.round(h * s);
+      c.getContext('2d').drawImage(video, 0, 0, c.width, c.height);
+      var data = c.toDataURL('image/jpeg', 0.85);
+      stop(); video.style.display = 'none';
+      img.src = data; img.style.display = 'block';
+      shotAt[prefix] = new Date().toISOString();
+      setter(data);
+      show(prefix + 'Take', false); show(prefix + 'Retake', true);
+      refresh();
+    };
+    return stop;
+  }
+  var stopFace = camera('face', 'user', function (d) { face = d; });
+  var stopPass = camera('pass', 'environment', function (d) { pass = d; });
+
+  function refresh() { $('submit').disabled = !(face && pass && $('name').value.trim()); }
+  $('name').addEventListener('input', refresh);
+
+  $('submit').onclick = function () {
+    var btn = this; btn.disabled = true;
+    $('sendMsg').textContent = '送信中… / Sending…';
+    api({ action: 'submit', name: $('name').value.trim(), face: face, passport: pass, geo: geo,
+          capturedAt: 'face ' + (shotAt.face || '') + ' / passport ' + (shotAt.pass || '') })
+      .then(function (res) {
+        if (res.ok) {
+          show('form', false); show('stepCheck', false); show('done', true); $('sendMsg').textContent = '';
+        } else if (res.error === 'offsite') {
+          $('sendMsg').textContent = '宿のWi-Fiに接続されていません。Wi-Fiにつないで、もう一度送信してください。/ Not on the hotel Wi-Fi. Please connect and submit again.';
+          btn.disabled = false;
+        } else {
+          $('sendMsg').textContent = '送信できませんでした。もう一度お試しください。/ Could not send. Please try again.';
+          btn.disabled = false;
+        }
+      }).catch(function () {
+        $('sendMsg').textContent = '通信エラーです。もう一度お試しください。/ Network error. Please try again.';
+        btn.disabled = false;
+      });
+  };
+
+  $('next').onclick = function () {
+    stopFace(); stopPass(); face = pass = null; shotAt = {};
+    $('name').value = '';
+    ['face', 'pass'].forEach(function (p) {
+      $(p + 'Shot').style.display = 'none'; show(p + 'Start', true); show(p + 'Take', false); show(p + 'Retake', false);
+    });
+    refresh(); show('done', false); show('stepCheck', true); show('form', false);
+    check();
+  };
+  $('retry').onclick = check;
+  check();
+})();
+</script>
+</body>
+</html>

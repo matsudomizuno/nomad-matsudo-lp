@@ -63,3 +63,11 @@
   for = "/llms.txt"
   [headers.values]
     Content-Type = "text/plain; charset=utf-8"
+
+# 本人確認（方式イ）：部屋のQRから開くページ。検索に載せない・キャッシュしない。
+[[headers]]
+  for = "/verify*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+    Cache-Control = "no-store"
+    Permissions-Policy = "camera=(self), geolocation=(self)"
