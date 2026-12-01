@@ -790,6 +790,11 @@ img { max-width: 100%; display: block; }
 .room-info p { margin-bottom: 12px; }
 .room-info > .room-book-btn { margin-top: auto; align-self: flex-start; }
 .rooms-cta { text-align: center; }
+.rooms-guides { margin-top: 40px; text-align: center; }
+.rooms-guides-lead { font-size: 0.9rem; color: var(--text-light); margin-bottom: 12px; }
+.rooms-guides ul { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+.rooms-guides a { display: inline-block; padding: 10px 18px; border: 1px solid var(--warm); border-radius: 999px; color: var(--ink); background: var(--white); font-size: 0.92rem; text-decoration: none; transition: background var(--transition); }
+.rooms-guides a:hover, .rooms-guides a:focus-visible { background: var(--warm-light); }
 .room-card--inquiry {
   background: #f4f1ec;
   border: 1px solid rgba(0,0,0,0.06);
@@ -1814,6 +1819,15 @@ img { max-width: 100%; display: block; }
         <div class="rooms-cta">
           <a href="https://beds24.com/booking2.php?ownerid=129386&amp;referer=lp" target="_blank" rel="noopener" class="btn btn-primary" data-ja="すべての部屋の空室を確認" data-en="Check All Room Availability" data-zh="查看所有房间空房" data-ko="전체 빈방 확인">すべての部屋の空室を確認</a>
         </div>
+
+        <nav class="rooms-guides" aria-label="目的別ガイド">
+          <p class="rooms-guides-lead" data-ja="目的に合わせて選ぶ" data-en="Choose by purpose" data-zh="按目的选择" data-ko="목적에 맞게 고르기">目的に合わせて選ぶ</p>
+          <ul>
+            <li><a href="group.html" data-ja="家族・グループで泊まる（最大8名・201号室）" data-en="Families &amp; groups (up to 8 · Room 201)" data-zh="家庭·团体入住（最多8人·201室）" data-ko="가족·그룹 숙박 (최대 8명·201호)">家族・グループで泊まる（最大8名・201号室）</a></li>
+            <li><a href="long-stay.html" data-ja="長期滞在・出張（最長180泊・7泊以上は割引）" data-en="Long stays &amp; business (up to 180 nights · 7+ night discount)" data-zh="长住·出差（最长180晚·7晚以上优惠）" data-ko="장기 체류·출장 (최대 180박·7박 이상 할인)">長期滞在・出張（最長180泊・7泊以上は割引）</a></li>
+            <li><a href="airport-access.html" data-ja="成田・羽田空港、東京からの行き方" data-en="Getting here from Narita, Haneda &amp; Tokyo" data-zh="从成田·羽田机场及东京前往" data-ko="나리타·하네다 공항, 도쿄에서 오시는 길">成田・羽田空港、東京からの行き方</a></li>
+          </ul>
+        </nav>
       </div>
     </section>
 
