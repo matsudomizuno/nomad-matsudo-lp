@@ -1,10 +1,17 @@
 {
-  "updated": "2026-10-04",
+  "updated": "2026-12-01",
   "source": "客室のゲストブック 2024年5月〜（清掃のたびに撮影）。原本の文字起こし＝NOMAD松戸宿/SNS/ゲストブック引用_2026-09/_文字起こし_全181枚.md",
   "rules": "名前・署名は載せない。本文は抜粋のみで言い換えない（…は省略）。ja/en は訳。",
-  "pages": 183,
+  "pages": 186,
   "languages": 9,
   "entries": [
+    {"id":"2026-11-101","ym":"2026-11","lang":"en",
+     "text":"I had one of the best stays ever. I hope it's available next year when I come back. Thank you for leaving me your home :) it's very beautiful & spacious perfect for all the suitcases. Very clean & the bath was the best part!! I hope this place is always appreciated cause it deserves it.",
+     "ja":"これまでで最高の滞在のひとつでした。来年また来るときも空いているといいな。あなたの家を貸してくれてありがとう :) とてもきれいで広くて、スーツケースを全部置くのにぴったり。とても清潔で、お風呂がいちばんよかった!! この場所がずっと大切にされますように。それだけの価値がある場所です。",
+     "themes":["home","comfort","again"],"featured":true},
+    {"id":"2026-11-memory","ym":"2026-11","lang":"ja",
+     "text":"ありがとうございました。良い思い出になります。お先にあけましておめでとうございます。","en":"Thank you very much. This will be a good memory. And a happy new year to you, a little early.",
+     "themes":["host"]},
     {"id":"2026-10-us","ym":"2026-10","lang":"en","stay":{"ja":"14泊・ご家族に会うための滞在","en":"14 nights, visiting family"},"from":{"ja":"アメリカ","en":"United States"},
      "text":"Thank you so much for your kindness + hospitality. Everything was just right. You made everything so easy and simple. … All the way from the United States I have told my family back home about you & they will also be coming to visit.",
      "ja":"ご親切とおもてなしに本当に感謝しています。何もかもがちょうどよく、すべてを簡単でシンプルにしてくれました。…アメリカにいる家族にもあなたたちのことを話したので、家族も訪ねてくる予定です。",
@@ -240,6 +247,7 @@
     {"ja":"次のゲストブックそのものを買って置いていってくれた方がいます。「Thought you might like this for your next guest book. ♡」","en":"One guest bought and left the next guestbook itself: \"Thought you might like this for your next guest book. ♡\""}
   ],
   "gifts": [
+    {"ym":"2026-11","ja":"チェコの練乳「Piknik」と日本のお菓子・飲み物（「THANK YOU NOMAD ♡」「Piknik = sweet milk from Czechia」）","en":"\"Piknik\" sweet condensed milk from Czechia, plus Japanese snacks and a drink — \"THANK YOU NOMAD ♡\" \"Piknik = sweet milk from Czechia\""},
     {"ym":"2026-10","ja":"スイスのお菓子","en":"Sweets from Switzerland","photo":"img/guestbook/gift-2026-10-swiss.jpg"},
     {"ym":"2025-11","ja":"お菓子（「Hope you enjoy the snack we left.」）","en":"Snacks — \"Hope you enjoy the snack we left.\""},
     {"ym":null,"ja":"台湾茶と手紙（「この素晴らしい家に泊めてくれた感謝のしるしとして」）","en":"Taiwanese tea and a letter — \"as a token of our appreciation for letting us stay in this wonderful home\""},
