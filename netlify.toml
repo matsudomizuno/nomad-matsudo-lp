@@ -58,6 +58,12 @@
   status = 302
   force = true
 
+# トップページから、AI向けの事実まとめ（llms.txt）とサイトマップの場所を知らせる（RFC 8288 のLinkヘッダー）。
+[[headers]]
+  for = "/"
+  [headers.values]
+    Link = '</llms.txt>; rel="describedby"; type="text/plain", </sitemap.xml>; rel="sitemap"; type="application/xml"'
+
 # AI向けの事実まとめ。日本語が文字化けしないよう文字コードを明示する。
 [[headers]]
   for = "/llms.txt"

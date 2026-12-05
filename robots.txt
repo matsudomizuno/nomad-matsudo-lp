@@ -1,4 +1,29 @@
+# NOMAD 松戸宿（nomadmatsudo.com）
+# 宿の情報は、検索・AIの回答・AIの学習のいずれにも使ってかまいません。
+# 事実のまとめは /llms.txt にあります。
+
 User-agent: *
+Content-Signal: search=yes, ai-input=yes, ai-train=yes
+Allow: /
+
+# AI検索・AIアシスタントの巡回（回答に使うページを取りに来る）
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+User-agent: Applebot
+User-agent: Bingbot
+User-agent: Googlebot
+Allow: /
+
+# AIの学習用の巡回（宿の名前・場所を覚えてもらうため許可）
+User-agent: GPTBot
+User-agent: ClaudeBot
+User-agent: Google-Extended
+User-agent: Applebot-Extended
+User-agent: CCBot
 Allow: /
 
 Sitemap: https://nomadmatsudo.com/sitemap.xml
