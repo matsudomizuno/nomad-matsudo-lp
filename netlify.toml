@@ -39,6 +39,13 @@
   status = 302
   force = true
 
+# 室内冊子（A4ガイドブック v14〜）の予約QR。LPのスクリプトで予約リンクが referer=lp-room になる。
+[[redirects]]
+  from = "/stay"
+  to = "/?utm_source=room&utm_medium=print&utm_campaign=guidebook"
+  status = 302
+  force = true
+
 [[redirects]]
   from = "/ig"
   to = "/?utm_source=instagram&utm_medium=social&utm_campaign=bio"
