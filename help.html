@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>お困りの方へ / Need help? | NOMAD松戸宿</title>
+<style>
+:root{--ink:#1a1a1a;--sub:#555;--accent:#1F4E79;--line:#d5d5d5;--band:#eef3f8;--red:#c62828}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;font-family:-apple-system,"Hiragino Sans","PingFang SC","Apple SD Gothic Neo","Noto Sans CJK JP",sans-serif;color:var(--ink);background:#f6f7f9;line-height:1.6}
+main{max-width:520px;margin:0 auto;padding:14px 16px 48px;background:#fff;min-height:100vh}
+.lang{display:flex;gap:6px;margin-bottom:12px}.lang button{flex:1;padding:8px 0;font-size:14px;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:8px}
+.lang button[aria-pressed=true]{background:var(--accent);color:#fff;border-color:var(--accent)}
+.home{background:var(--red);color:#fff;border-radius:12px;padding:12px 14px;font-weight:700;margin-bottom:16px}
+h1{font-size:23px;margin:0 0 10px;color:var(--accent);line-height:1.4}h2{font-size:18px;margin:0 0 8px;color:var(--accent)}
+.rooms{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.rooms button{font-size:25px;font-weight:800;padding:14px 0;border:2px solid var(--accent);background:#fff;color:var(--accent);border-radius:12px}
+.rooms button[aria-pressed=true]{background:var(--accent);color:#fff}
+.way{background:var(--band);border-radius:12px;padding:14px;margin-top:12px}.way .big{font-size:21px;font-weight:800;margin:0 0 6px}.way p{margin:6px 0;font-size:16px}
+section{border-top:1px solid var(--line);margin-top:22px;padding-top:18px}
+.m{border-radius:12px;padding:10px 12px;margin:8px 0;white-space:pre-wrap;overflow-wrap:anywhere;font-size:16px}.g{background:var(--accent);color:#fff;margin-left:44px}.a{background:var(--band);margin-right:24px}.s{background:#edf7ee;border:1px solid #9ccc9f;margin-right:24px}.m b{display:block;font-size:13px}
+label{display:block;font-size:15px;font-weight:700;margin-top:10px}input,textarea,select{width:100%;padding:12px;font:inherit;font-size:16px;border:1px solid #999;border-radius:8px;background:#fff;color:var(--ink)}
+.go{width:100%;font-size:17px;font-weight:700;padding:14px;border:0;border-radius:10px;background:var(--accent);color:#fff;margin-top:10px}.go:disabled{background:#8a8a8a}
+.link{display:block;width:100%;text-align:center;font-size:16px;padding:12px;margin-top:10px;border:1px solid var(--accent);border-radius:10px;background:#fff;color:var(--accent);text-decoration:none}
+.note{font-size:14px;color:var(--sub);margin:8px 0 0}.err{color:#b00020;font-weight:700}
+#staffBox{border:2px solid var(--accent);border-radius:12px;padding:14px;margin-top:14px}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid #f2a900;outline-offset:2px}
+</style>
+</head>
+<body><main>
+<div class="lang" id="lang"></div>
+<div class="home" data-t="home"></div>
+<h1 data-t="which"></h1>
+<div class="rooms" id="rooms"></div>
+<div class="way" id="way" aria-live="polite" hidden><p class="big" id="wBig"></p><p id="wTxt"></p><p data-t="key"></p></div>
+<a class="link" id="map" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=35.779743,139.901207" data-t="map"></a>
+
+<section><h2 data-t="askH"></h2>
+<div id="log" aria-live="polite"></div>
+<form id="askF"><textarea id="q" rows="2" maxlength="500" required></textarea><button class="go" id="askB" data-t="ask"></button></form>
+<p class="note" data-t="ai"></p><p class="err" id="askE" role="alert"></p>
+<button class="link" id="openStaff" type="button" data-t="staffH"></button>
+<div id="staffBox" hidden><h2 data-t="staffH"></h2>
+<form id="stF"><label for="sRoom" data-t="room"></label><select id="sRoom" required></select>
+<label for="sName" data-t="name"></label><input id="sName" maxlength="60" required autocomplete="name">
+<label for="sText" data-t="what"></label><textarea id="sText" rows="3" maxlength="500" required></textarea>
+<button class="go" id="stB" data-t="send"></button></form><p class="note" data-t="priv"></p><p class="err" id="stE" role="alert"></p></div>
+<div id="sent" hidden><p><b data-t="sent"></b></p><a class="link" href="tel:+818059893393" data-t="tel"></a></div>
+</section>
+<section><p class="note" data-t="sos"></p><a class="link" href="tel:119">119</a><a class="link" href="tel:110">110</a></section>
+</main>
+<script>
+(function(){
+var T={
+ja:{n:'日本語',home:'1階の101を過ぎて左に曲がった先は個人の家です。宿ではありません。',which:'お部屋の番号を押してください',
+ r1:'1階・集合ポストのすぐ右のドア',r2:'階段で2階へ',r3:'階段で3階へ',t1:'101を通り過ぎないでください。入口に2段の段差があります。',t2:'エレベーターはありません。1階の奥には進まないでください。',
+ key:'鍵の受け取り方と番号は、宿から届いた「チェックイン方法」のメッセージ（予約サイトのメッセージまたはメール）にあります。',map:'建物の場所を地図で見る',
+ askH:'ほかに困っていることを書いてください',ph:'例：番号のメッセージが見つかりません',ask:'質問する',ai:'AIがすぐに答えます。暗証番号はお答えできません。',wait:'確認しています…',
+ staffH:'スタッフに連絡する',room:'お部屋',name:'予約のお名前',what:'困っていること',send:'スタッフに送る',priv:'内容は、AIの回答とスタッフの対応のためだけに使います。やり取りは最大6時間で消えます。',
+ sent:'スタッフに送りました。返事はこの画面に出ます。このページを開いたままお待ちください。',tel:'急ぎで返事がないときは電話 +81 80-5989-3393',sos:'火事・けがは119、犯罪・危険は110へ。',
+ eAi:'うまく答えられませんでした。下からスタッフに連絡してください。',eLim:'受け付けられる回数を超えました。お急ぎのときは +81 80-5989-3393 へお電話ください。',eNet:'送れませんでした。もう一度お試しください。',me:'あなた',bot:'AI',st:'スタッフ'},
+en:{n:'English',home:'On the 1st floor, the door past Room 101 and around the corner to the left is a private home, not the hotel.',which:'Tap your room number',
+ r1:'1st floor: door just right of the mailboxes',r2:'Take the stairs to the 2nd floor',r3:'Take the stairs to the 3rd floor',t1:'Do not go past Room 101. There are 2 steps at the entrance.',t2:'There is no elevator. Please do not go further inside on the 1st floor.',
+ key:'How to get your key and the PIN code are in our "How to check-in" message, on your booking site or by email.',map:'See the building on a map',
+ askH:'Something else? Tell us',ph:'e.g. I cannot find the message with my code',ask:'Ask',ai:'An AI answers right away. It cannot give out PIN codes.',wait:'Checking…',
+ staffH:'Contact our staff',room:'Room',name:'Name on the booking',what:'What is the problem?',send:'Send to staff',priv:'Used only for the AI answer and for our staff to help you. The chat is deleted within 6 hours.',
+ sent:'Sent to our staff. Their reply will appear on this page, so please keep it open.',tel:'Urgent and no reply? Call +81 80-5989-3393',sos:'Fire or injury: 119. Crime or danger: 110.',
+ eAi:'Sorry, we could not answer that. Please contact our staff below.',eLim:'You have reached the limit for this service. If it is urgent, please call +81 80-5989-3393.',eNet:'Could not send. Please try again.',me:'You',bot:'AI',st:'Staff'},
+zh:{n:'中文',home:'1楼经过101后左转，里面是私人住宅，不是酒店。',which:'请点击您的房间号',
+ r1:'1楼：信箱右侧的门',r2:'请走楼梯到2楼',r3:'请走楼梯到3楼',t1:'请不要走过101。门口有2级台阶。',t2:'没有电梯。请不要往1楼里面走。',
+ key:'取钥匙的方法和密码，请看我们发送的“How to check-in”消息（预订网站的消息或电子邮件）。',map:'在地图上查看位置',
+ askH:'还有其他问题？请告诉我们',ph:'例：找不到写有密码的消息',ask:'提问',ai:'由AI立即回答。无法告知密码。',wait:'正在确认…',
+ staffH:'联系工作人员',room:'房间',name:'预订人姓名',what:'遇到的问题',send:'发送给工作人员',priv:'内容仅用于AI回答和工作人员处理。对话最长6小时后删除。',
+ sent:'已发送给工作人员。回复会显示在本页面，请不要关闭。',tel:'紧急且没有回复时，请致电 +81 80-5989-3393',sos:'火灾、受伤请拨119，犯罪、危险请拨110。',
+ eAi:'抱歉，无法回答。请在下方联系工作人员。',eLim:'已超过可使用次数。紧急时请致电 +81 80-5989-3393。',eNet:'发送失败，请再试一次。',me:'您',bot:'AI',st:'工作人员'},
+ko:{n:'한국어',home:'1층에서 101호를 지나 왼쪽으로 돌면 개인 주택입니다. 숙소가 아닙니다.',which:'객실 번호를 눌러 주세요',
+ r1:'1층: 우편함 바로 오른쪽 문',r2:'계단으로 2층',r3:'계단으로 3층',t1:'101호를 지나가지 마세요. 입구에 계단 2단이 있습니다.',t2:'엘리베이터가 없습니다. 1층 안쪽으로 들어가지 마세요.',
+ key:'열쇠 받는 방법과 비밀번호는 숙소에서 보낸 "How to check-in" 메시지(예약 사이트 메시지 또는 이메일)에 있습니다.',map:'지도에서 건물 위치 보기',
+ askH:'다른 문제가 있으면 적어 주세요',ph:'예: 비밀번호 메시지를 찾을 수 없어요',ask:'질문하기',ai:'AI가 바로 답합니다. 비밀번호는 알려 드릴 수 없습니다.',wait:'확인 중…',
+ staffH:'직원에게 연락하기',room:'객실',name:'예약자 이름',what:'문제 내용',send:'직원에게 보내기',priv:'내용은 AI 답변과 직원 대응에만 사용합니다. 대화는 최대 6시간 후 삭제됩니다.',
+ sent:'직원에게 보냈습니다. 답변은 이 화면에 표시됩니다. 페이지를 닫지 말고 기다려 주세요.',tel:'급한데 답이 없으면 전화 +81 80-5989-3393',sos:'화재·부상은 119, 범죄·위험은 110.',
+ eAi:'답변하지 못했습니다. 아래에서 직원에게 연락해 주세요.',eLim:'이용 횟수를 초과했습니다. 급하면 +81 80-5989-3393으로 전화해 주세요.',eNet:'보내지 못했습니다. 다시 시도해 주세요.',me:'나',bot:'AI',st:'직원'}};
+var ROOMS=['101','201','301','302','305','306'],$=function(i){return document.getElementById(i)},ss=window.sessionStorage;
+var from=(new URLSearchParams(location.search).get('from')||'').slice(0,1),nl=(navigator.language||'').slice(0,2),lang=T[nl]?nl:'en',room='',sid='',seen=0,timer=null,until=0;
+try{lang=T[ss.getItem('hl')]?ss.getItem('hl'):lang}catch(e){}
+Object.keys(T).forEach(function(k){var b=document.createElement('button');b.type='button';b.textContent=T[k].n;b.lang=k;b.onclick=function(){lang=k;try{ss.setItem('hl',k)}catch(e){}draw()};b.dataset.l=k;$('lang').append(b)});
+ROOMS.forEach(function(r){var b=document.createElement('button');b.type='button';b.textContent=r;b.dataset.r=r;b.onclick=function(){room=r;$('sRoom').value=r;draw();$('way').scrollIntoView({block:'nearest',behavior:'smooth'})};$('rooms').append(b);$('sRoom').append(new Option(r,r))});
+$('sRoom').prepend(new Option('—',''));$('sRoom').value='';
+function draw(){var t=T[lang];document.documentElement.lang=lang;
+ document.querySelectorAll('[data-t]').forEach(function(e){e.textContent=t[e.dataset.t]});$('q').placeholder=t.ph;$('q').setAttribute('aria-label',t.askH);
+ $('lang').querySelectorAll('button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.l===lang)});
+ $('rooms').querySelectorAll('button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.r===room)});
+ $('way').hidden=!room;if(room){var f=room[0];$('wBig').textContent=room+' ─ '+t['r'+f];$('wTxt').textContent=f==='1'?t.t1:t.t2}}
+function add(c,x){var d=document.createElement('div'),b=document.createElement('b');d.className='m '+c;b.textContent=T[lang][c==='g'?'me':c==='s'?'st':'bot'];d.append(b,x);$('log').append(d);d.scrollIntoView({block:'nearest',behavior:'smooth'});return d}
+async function api(o){o.sid=sid;o.lang=lang;o.from=from;var r=await fetch('/api/help',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(o)});var j=await r.json();if(j.sid)sid=j.sid;return j}
+function err(j){return T[lang][j&&j.error==='limit'?'eLim':j&&j.error==='ai'?'eAi':'eNet']}
+function staff(){$('staffBox').hidden=false;$('openStaff').hidden=true;if(room)$('sRoom').value=room}
+$('openStaff').onclick=function(){staff();$('staffBox').scrollIntoView({behavior:'smooth'})};
+$('askF').onsubmit=async function(e){e.preventDefault();var x=$('q').value.trim();if(!x)return;$('askE').textContent='';$('askB').disabled=true;add('g',x);$('q').value='';if(!$('sText').value)$('sText').value=x;
+ var w=add('a',T[lang].wait),j;try{j=await api({step:'ask',text:x,room:room})}catch(_){j=null}
+ w.remove();if(j&&j.ok){add('a',j.reply);if(j.staff)staff()}else{$('askE').textContent=err(j);staff();if(!j||j.error!=='limit')$('q').value=x}$('askB').disabled=false};
+$('stF').onsubmit=async function(e){e.preventDefault();$('stE').textContent='';$('stB').disabled=true;var x=$('sText').value.trim(),j;
+ try{j=await api({step:'staff',text:x,name:$('sName').value.trim(),room:$('sRoom').value})}catch(_){j=null}
+ if(j&&j.ok){add('g',x);$('staffBox').hidden=true;$('sent').hidden=false;$('sText').value='';$('openStaff').hidden=false;until=Date.now()+36e5;if(!timer)timer=setInterval(poll,15000)}else $('stE').textContent=err(j);$('stB').disabled=false};
+async function poll(){if(Date.now()>until){clearInterval(timer);timer=null;return}if(document.hidden)return;try{var j=await api({step:'poll'});if(j.ok){j.msgs.slice(seen).forEach(function(m){add('s',m.t)});seen=j.msgs.length}}catch(_){}}
+document.addEventListener('visibilitychange',function(){if(!document.hidden&&timer)poll()});
+draw();
+})();
+</script></body></html>

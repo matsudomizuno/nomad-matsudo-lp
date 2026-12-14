@@ -84,3 +84,15 @@
     X-Robots-Tag = "noindex, nofollow"
     Cache-Control = "no-store"
     Permissions-Policy = "camera=(self), geolocation=(self)"
+
+# 困ったときの一次受付：掲示のQRから開くページ。検索に載せない。
+[[headers]]
+  for = "/help*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+    Cache-Control = "no-cache"
+
+[[headers]]
+  for = "/help-facts.txt"
+  [headers.values]
+    Content-Type = "text/plain; charset=utf-8"
