@@ -44,7 +44,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,
 <form id="stF"><label for="sRoom" data-t="room"></label><select id="sRoom" required></select>
 <label for="sName" data-t="name"></label><input id="sName" maxlength="60" required autocomplete="name">
 <label for="sText" data-t="what"></label><textarea id="sText" rows="3" maxlength="500" required></textarea>
-<button class="go" id="stB" data-t="send"></button></form><p class="note" data-t="priv"></p><p class="err" id="stE" role="alert"></p></div>
+<button class="go" id="stB" data-t="send"></button></form><p class="note" data-t="priv"></p><p class="err" id="stE" role="alert"></p><a class="link" id="stTel" href="tel:+818059893393" data-t="tel" hidden></a></div>
 <div id="sent" hidden><p><b data-t="sent"></b></p><a class="link" href="tel:+818059893393" data-t="tel"></a></div>
 </section>
 <section><p class="note" data-t="sos"></p><a class="link" href="tel:119">119</a><a class="link" href="tel:110">110</a></section>
@@ -99,9 +99,9 @@ $('openStaff').onclick=function(){staff();$('staffBox').scrollIntoView({behavior
 $('askF').onsubmit=async function(e){e.preventDefault();var x=$('q').value.trim();if(!x)return;$('askE').textContent='';$('askB').disabled=true;add('g',x);$('q').value='';if(!$('sText').value)$('sText').value=x;
  var w=add('a',T[lang].wait),j;try{j=await api({step:'ask',text:x,room:room})}catch(_){j=null}
  w.remove();if(j&&j.ok){add('a',j.reply);if(j.staff)staff()}else{$('askE').textContent=err(j);staff();if(!j||j.error!=='limit')$('q').value=x}$('askB').disabled=false};
-$('stF').onsubmit=async function(e){e.preventDefault();$('stE').textContent='';$('stB').disabled=true;var x=$('sText').value.trim(),j;
+$('stF').onsubmit=async function(e){e.preventDefault();$('stE').textContent='';$('stTel').hidden=true;$('stB').disabled=true;$('stB').textContent='…';var x=$('sText').value.trim(),j;
  try{j=await api({step:'staff',text:x,name:$('sName').value.trim(),room:$('sRoom').value})}catch(_){j=null}
- if(j&&j.ok){add('g',x);$('staffBox').hidden=true;$('sent').hidden=false;$('sText').value='';$('openStaff').hidden=false;until=Date.now()+36e5;if(!timer)timer=setInterval(poll,15000)}else $('stE').textContent=err(j);$('stB').disabled=false};
+ if(j&&j.ok){add('g',x);$('staffBox').hidden=true;$('sent').hidden=false;$('sText').value='';$('openStaff').hidden=false;until=Date.now()+36e5;if(!timer)timer=setInterval(poll,15000)}else{$('stE').textContent=err(j);$('stTel').hidden=false}$('stB').textContent=T[lang].send;$('stB').disabled=false};
 async function poll(){if(Date.now()>until){clearInterval(timer);timer=null;return}if(document.hidden)return;try{var j=await api({step:'poll'});if(j.ok){j.msgs.slice(seen).forEach(function(m){add('s',m.t)});seen=j.msgs.length}}catch(_){}}
 document.addEventListener('visibilitychange',function(){if(!document.hidden&&timer)poll()});
 draw();
