@@ -12,7 +12,7 @@ export default async (req, context) => {
   let body;
   try { body = await req.json(); } catch { return Response.json({ ok: false, error: 'bad request' }, { status: 400 }); }
   if (!/^TF\d{3}$/.test(String(body.room || ''))) return Response.json({ ok: false, error: 'bad room' }, { status: 400 });
-  if (!['check', 'submit', 'status'].includes(body.action)) return Response.json({ ok: false, error: 'bad action' }, { status: 400 });
+  if (!['check', 'submit', 'status', 'beacon'].includes(body.action)) return Response.json({ ok: false, error: 'bad action' }, { status: 400 });
 
   const payload = {
     action: body.action,
@@ -22,6 +22,7 @@ export default async (req, context) => {
     passport: body.passport,
     geo: body.geo,
     capturedAt: body.capturedAt,
+    key: typeof body.key === 'string' ? body.key.slice(0, 60) : undefined, // 見張り端末（beacon.html）の鍵
     id: typeof body.id === 'string' ? body.id.slice(0, 40) : undefined,
     secret,
     ip: context.ip,

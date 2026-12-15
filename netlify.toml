@@ -85,6 +85,14 @@
     Cache-Control = "no-store"
     Permissions-Policy = "camera=(self), geolocation=(self)"
 
+# 宿のWi-Fiの見張り端末が開いておくページ。検索に載せない・キャッシュしない。
+[[headers]]
+  for = "/beacon*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+    Cache-Control = "no-store"
+    Referrer-Policy = "no-referrer"
+
 # 困ったときの一次受付：掲示のQRから開くページ。検索に載せない。
 [[headers]]
   for = "/help*"

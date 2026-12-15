@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Wi-Fi monitor | NOMAD</title>
+<style>
+  body { margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center; background: #1f2a24; color: #f4f1ea; font-family: -apple-system, "Hiragino Sans", "Noto Sans JP", sans-serif; text-align: center; line-height: 1.7; }
+  main { padding: 24px; max-width: 560px; }
+  h1 { font-size: 22px; font-weight: 600; margin: 0 0 12px; }
+  #code { font-size: 72px; font-weight: 700; letter-spacing: .12em; margin: 8px 0; }
+  #msg { font-size: 18px; margin: 0 0 12px; white-space: pre-line; }
+  .s { font-size: 14px; opacity: .75; margin: 4px 0; }
+</style>
+</head>
+<body>
+<main>
+  <h1 id="t">宿のWi-Fiの見張り端末</h1>
+  <p id="code" hidden></p>
+  <p id="msg">接続を確かめています…</p>
+  <p class="s">Wi-Fi monitor for this building. Please leave it plugged in. No camera, no personal data.</p>
+  <p class="s" id="last"></p>
+</main>
+<script>
+// 5分ごとに「今この回線につながっている」と知らせるだけのページ。カメラ・位置情報・ゲストの情報は使わない。
+(function () {
+  var room = (new URLSearchParams(location.search).get('room') || '').toUpperCase();
+  var $ = function (id) { return document.getElementById(id); };
+  var say = function (m, code) { $('msg').textContent = m; $('code').hidden = !code; $('code').textContent = code || ''; };
+  if (!/^TF\d{3}$/.test(room)) { say('アドレスの最後に ?room=TF305 のように部屋を付けて開いてください。'); return; }
+  // 端末の鍵はアドレスの # の後ろに置く（再読み込みしても同じ端末と分かる。# の後ろはサーバーに送られない）
+  var key = location.hash.slice(1);
+  try { key = /^[\w-]{20,60}$/.test(key) ? key : localStorage.getItem('beacon_' + room); } catch (e) {}
+  if (!/^[\w-]{20,60}$/.test(key || '')) {
+    key = Array.prototype.map.call(crypto.getRandomValues(new Uint8Array(20)), function (n) { return ('0' + n.toString(16)).slice(-2); }).join('');
+  }
+  try { localStorage.setItem('beacon_' + room, key); } catch (e) {}
+  history.replaceState(null, '', location.pathname + '?room=' + room + '#' + key);
+  $('t').textContent = '宿のWi-Fiの見張り端末　' + room;
+
+  var started = Date.now(), timer;
+  var next = function (ms) { clearTimeout(timer); timer = setTimeout(ping, ms); };
+  function ping() {
+    fetch('/api/verify', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'beacon', room: room, key: key }) })
+      .then(function (r) { return r.json(); })
+      .then(function (o) {
+        if (o.status === 'on') {
+          say('✅ 動いています。この画面のまま、電源につないでおいてください。');
+          $('last').textContent = '最後の知らせ：' + new Date().toLocaleString('ja-JP');
+          next(300000);
+        } else if (o.status === 'wait') {
+          say('水野さんの LINE に届いた番号と同じなら、登録を押してください。', o.code);
+          next(Date.now() - started < 1200000 ? 15000 : 300000);
+        } else if (o.status === 'other') {
+          say('宿のWi-Fiにつながっていません。\nこの端末を部屋のWi-Fiにつないでから、開き直してください。');
+          next(300000);
+        } else { say('うまくつながりません。1分後にもう一度試します。'); next(60000); }
+      })
+      .catch(function () { say('インターネットにつながりません。1分後にもう一度試します。'); next(60000); });
+  }
+  var wake = function () { if (navigator.wakeLock && !document.hidden) navigator.wakeLock.request('screen').catch(function () {}); };
+  document.addEventListener('visibilitychange', function () { if (!document.hidden) { wake(); ping(); } });
+  wake();
+  ping();
+})();
+</script>
+</body>
+</html>
