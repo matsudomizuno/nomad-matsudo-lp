@@ -23,7 +23,7 @@
   <p class="s" id="last"></p>
 </main>
 <script>
-// 5分ごとに「今この回線につながっている」と知らせるだけのページ。カメラ・位置情報・ゲストの情報は使わない。
+// 30分ごとに「今この回線につながっている」と知らせるだけのページ。カメラ・位置情報・ゲストの情報は使わない。
 (function () {
   var room = (new URLSearchParams(location.search).get('room') || '').toUpperCase();
   var $ = function (id) { return document.getElementById(id); };
@@ -48,13 +48,13 @@
         if (o.status === 'on') {
           say('✅ 動いています。この画面のまま、電源につないでおいてください。');
           $('last').textContent = '最後の知らせ：' + new Date().toLocaleString('ja-JP');
-          next(300000);
+          next(1800000);
         } else if (o.status === 'wait') {
           say('水野さんの LINE に届いた番号と同じなら、登録を押してください。', o.code);
-          next(Date.now() - started < 1200000 ? 15000 : 300000);
+          next(Date.now() - started < 1200000 ? 15000 : 1800000);
         } else if (o.status === 'other') {
           say('宿のWi-Fiにつながっていません。\nこの端末を部屋のWi-Fiにつないでから、開き直してください。');
-          next(300000);
+          next(1800000);
         } else { say('うまくつながりません。1分後にもう一度試します。'); next(60000); }
       })
       .catch(function () { say('インターネットにつながりません。1分後にもう一度試します。'); next(60000); });
