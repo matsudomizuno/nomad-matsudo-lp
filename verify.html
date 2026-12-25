@@ -56,6 +56,7 @@
     <div id="offsite" class="warn hidden">
       <span data-i="offsite"></span>
       <div class="band">Wi-Fi：<span class="ssid" id="ssid"></span><br><span class="ml" data-i="pw"></span></div>
+      <p class="band ml hidden" id="relay" data-i="relay"></p>
       <button id="retry" data-i="retry"></button>
     </div>
     <div id="nocam" class="warn hidden" data-i="nocam"></div>
@@ -116,6 +117,7 @@
       title: '本人確認', room: 'お部屋', fromQR: 'お部屋のQRコードから開いてください。',
       intro: '日本国籍ではないお客様は、法律によりお一人ずつ、お顔とパスポートの撮影が必要です（約1分）。',
       s1: '① 宿のWi-Fiの確認', checking: '確認しています…', onsite: '✅ 宿のWi-Fiを確認しました',
+      relay: "iPhone・iPadで、宿のWi-Fiにつないでも進まないとき：「設定」→「Wi-Fi」→ つないでいるWi-Fiの横の ⓘ →「IPアドレスのトラッキングを制限」をオフ → このページに戻って「もう一度確認」を押してください。終わったらオンに戻して大丈夫です。",
       offsite: '宿のWi-Fiにつないでから、もう一度お試しください（モバイル回線やほかのWi-Fiでは受け付けできません）。',
       pw: 'パスワードはお部屋のWi-Fiカードをご覧ください。', retry: 'もう一度確認',
       nocam: 'このブラウザではカメラを使えません。Safari（iPhone）またはChrome（Android）で開いてください。',
@@ -137,6 +139,7 @@
       title: 'ID Verification', room: 'Room', fromQR: 'Please open this page from the QR code in your room.',
       intro: 'Japanese law requires each guest who is not a Japanese national to take a photo of their face and passport (about 1 minute).',
       s1: '1. Hotel Wi-Fi check', checking: 'Checking…', onsite: '✅ Hotel Wi-Fi confirmed',
+      relay: "On an iPhone or iPad, already on the hotel Wi-Fi but still seeing this? Open Settings > Wi-Fi > tap (i) next to the Wi-Fi name > turn off \"Limit IP Address Tracking\". Then come back here and tap \"Check again\". You can turn it back on afterwards.",
       offsite: 'Please connect to the hotel Wi-Fi and try again. Mobile data or other Wi-Fi networks cannot be accepted.',
       pw: 'The password is on the Wi-Fi card in your room.', retry: 'Check again',
       nocam: 'This browser cannot use the camera. Please open this page in Safari (iPhone) or Chrome (Android).',
@@ -158,6 +161,7 @@
       title: '身份确认', room: '房间', fromQR: '请通过房间内的二维码打开此页面。',
       intro: '根据日本法律，非日本国籍的每位住客都需要拍摄面部和护照照片（约1分钟）。',
       s1: '① 确认住宿Wi-Fi', checking: '正在确认…', onsite: '✅ 已确认住宿Wi-Fi',
+      relay: "使用iPhone或iPad，已连接住宿Wi-Fi仍无法继续时：打开“设置”→“Wi-Fi”→ 点按所连Wi-Fi旁的 ⓘ → 关闭“限制IP地址跟踪”→ 回到本页点按“再次确认”。完成后可以重新打开该设置。",
       offsite: '请连接住宿的Wi-Fi后再试一次。移动数据或其他Wi-Fi无法受理。',
       pw: '密码请查看房间内的Wi-Fi卡片。', retry: '再次确认',
       nocam: '此浏览器无法使用相机。请用Safari（iPhone）或Chrome（安卓）打开此页面。',
@@ -179,6 +183,7 @@
       title: '身分確認', room: '房間', fromQR: '請透過房間內的QR碼開啟此頁面。',
       intro: '依照日本法律，非日本國籍的每位房客都需要拍攝臉部和護照照片（約1分鐘）。',
       s1: '① 確認住宿Wi-Fi', checking: '確認中…', onsite: '✅ 已確認住宿Wi-Fi',
+      relay: "使用iPhone或iPad，已連上住宿Wi-Fi仍無法繼續時：打開「設定」→「Wi-Fi」→ 點一下所連Wi-Fi旁的 ⓘ → 關閉「限制IP位址追蹤」→ 回到本頁再確認一次。完成後可以重新打開該設定。",
       offsite: '請連上住宿的Wi-Fi後再試一次。行動網路或其他Wi-Fi無法受理。',
       pw: '密碼請參閱房間內的Wi-Fi卡。', retry: '再次確認',
       nocam: '此瀏覽器無法使用相機。請以Safari（iPhone）或Chrome（Android）開啟此頁面。',
@@ -200,6 +205,7 @@
       title: '본인 확인', room: '객실', fromQR: '객실에 있는 QR 코드로 이 페이지를 열어 주세요.',
       intro: '일본 법률에 따라 일본 국적이 아닌 투숙객은 한 분씩 얼굴과 여권 사진을 촬영해야 합니다(약 1분).',
       s1: '① 숙소 Wi-Fi 확인', checking: '확인 중…', onsite: '✅ 숙소 Wi-Fi가 확인되었습니다',
+      relay: "iPhone·iPad에서 숙소 Wi-Fi에 연결했는데도 진행되지 않으면: ‘설정’ → ‘Wi-Fi’ → 연결된 Wi-Fi 옆의 ⓘ → ‘IP 주소 추적 제한’을 끄고 → 이 페이지로 돌아와 다시 확인해 주세요. 끝난 뒤에는 다시 켜셔도 됩니다.",
       offsite: '숙소 Wi-Fi에 연결한 후 다시 시도해 주세요. 모바일 데이터나 다른 Wi-Fi로는 접수할 수 없습니다.',
       pw: '비밀번호는 객실의 Wi-Fi 카드를 확인해 주세요.', retry: '다시 확인',
       nocam: '이 브라우저에서는 카메라를 사용할 수 없습니다. Safari(iPhone) 또는 Chrome(Android)에서 열어 주세요.',
@@ -221,6 +227,7 @@
       title: 'Verificación de identidad', room: 'Habitación', fromQR: 'Abra esta página desde el código QR de su habitación.',
       intro: 'Por ley, en Japón cada huésped que no tenga nacionalidad japonesa debe tomarse una foto de la cara y del pasaporte (aprox. 1 minuto).',
       s1: '1. Comprobación del Wi-Fi del alojamiento', checking: 'Comprobando…', onsite: '✅ Wi-Fi del alojamiento confirmado',
+      relay: "¿Usa un iPhone o iPad, ya está conectado al Wi-Fi del alojamiento y sigue viendo esto? Abra Ajustes > Wi-Fi > toque (i) junto al nombre del Wi-Fi > desactive «Limitar rastreo de dirección IP». Vuelva aquí y compruebe de nuevo. Después puede volver a activarlo.",
       offsite: 'Conéctese al Wi-Fi del alojamiento e inténtelo de nuevo. No se aceptan datos móviles ni otras redes Wi-Fi.',
       pw: 'La contraseña está en la tarjeta de Wi-Fi de su habitación.', retry: 'Comprobar de nuevo',
       nocam: 'Este navegador no puede usar la cámara. Abra esta página en Safari (iPhone) o Chrome (Android).',
@@ -242,6 +249,7 @@
       title: "Vérification d'identité", room: 'Chambre', fromQR: 'Veuillez ouvrir cette page à partir du QR code de votre chambre.',
       intro: "La loi japonaise exige que chaque voyageur qui n'a pas la nationalité japonaise prenne une photo de son visage et de son passeport (environ 1 minute).",
       s1: "1. Vérification du Wi-Fi de l'hébergement", checking: 'Vérification…', onsite: "✅ Wi-Fi de l'hébergement confirmé",
+      relay: "Sur iPhone ou iPad, vous êtes déjà connecté au Wi-Fi de l'hébergement mais ce message reste affiché ? Ouvrez Réglages > Wi-Fi > touchez (i) à côté du nom du Wi-Fi > désactivez « Limiter le suivi de l'adresse IP ». Revenez ici et vérifiez à nouveau. Vous pourrez le réactiver ensuite.",
       offsite: "Connectez-vous au Wi-Fi de l'hébergement et réessayez. Les données mobiles et les autres réseaux Wi-Fi ne sont pas acceptés.",
       pw: 'Le mot de passe figure sur la carte Wi-Fi de votre chambre.', retry: 'Vérifier à nouveau',
       nocam: "Ce navigateur ne peut pas utiliser l'appareil photo. Ouvrez cette page dans Safari (iPhone) ou Chrome (Android).",
@@ -263,6 +271,7 @@
       title: 'Identitätsprüfung', room: 'Zimmer', fromQR: 'Bitte öffnen Sie diese Seite über den QR-Code in Ihrem Zimmer.',
       intro: 'Nach japanischem Recht muss jeder Gast ohne japanische Staatsangehörigkeit ein Foto von Gesicht und Reisepass aufnehmen (ca. 1 Minute).',
       s1: '1. WLAN der Unterkunft prüfen', checking: 'Wird geprüft…', onsite: '✅ WLAN der Unterkunft bestätigt',
+      relay: "iPhone oder iPad ist schon mit dem WLAN der Unterkunft verbunden, aber es geht nicht weiter? Einstellungen > WLAN > (i) neben dem WLAN-Namen antippen > „Tracking der IP-Adresse beschränken“ ausschalten. Dann hierher zurückkehren und erneut prüfen. Danach können Sie es wieder einschalten.",
       offsite: 'Bitte verbinden Sie sich mit dem WLAN der Unterkunft und versuchen Sie es erneut. Mobile Daten oder andere WLANs werden nicht akzeptiert.',
       pw: 'Das Passwort steht auf der WLAN-Karte in Ihrem Zimmer.', retry: 'Erneut prüfen',
       nocam: 'Dieser Browser kann die Kamera nicht verwenden. Bitte öffnen Sie die Seite in Safari (iPhone) oder Chrome (Android).',
@@ -284,6 +293,7 @@
       title: 'ยืนยันตัวตน', room: 'ห้อง', fromQR: 'กรุณาเปิดหน้านี้จากคิวอาร์โค้ดในห้องของคุณ',
       intro: 'ตามกฎหมายญี่ปุ่น ผู้เข้าพักที่ไม่ได้ถือสัญชาติญี่ปุ่นทุกคนต้องถ่ายรูปใบหน้าและหนังสือเดินทาง (ประมาณ 1 นาที)',
       s1: '① ตรวจสอบ Wi-Fi ของที่พัก', checking: 'กำลังตรวจสอบ…', onsite: '✅ ยืนยัน Wi-Fi ของที่พักแล้ว',
+      relay: "หากใช้ iPhone หรือ iPad และเชื่อมต่อ Wi-Fi ของที่พักแล้วแต่ยังไปต่อไม่ได้: เปิด การตั้งค่า > Wi-Fi > แตะ (i) ข้างชื่อ Wi-Fi > ปิด \"จำกัดการติดตามที่อยู่ IP\" (Limit IP Address Tracking) แล้วกลับมาที่หน้านี้เพื่อตรวจสอบอีกครั้ง เสร็จแล้วเปิดกลับได้",
       offsite: 'กรุณาเชื่อมต่อ Wi-Fi ของที่พักแล้วลองอีกครั้ง ไม่สามารถใช้อินเทอร์เน็ตมือถือหรือ Wi-Fi อื่นได้',
       pw: 'รหัสผ่านอยู่บนการ์ด Wi-Fi ในห้องของคุณ', retry: 'ตรวจสอบอีกครั้ง',
       nocam: 'เบราว์เซอร์นี้ใช้กล้องไม่ได้ กรุณาเปิดหน้านี้ด้วย Safari (iPhone) หรือ Chrome (Android)',
@@ -335,6 +345,8 @@
   }
   $('lang').addEventListener('change', function () { L = this.value; apply(); });
   apply();
+  // iPhone・iPadの「IPアドレスを隠す機能」が働くと宿のWi-Fiと判定できないので、外し方を出す（2026-12-25 301）
+  show('relay', /iPhone|iPad|iPod/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1));
 
   if (!SSID[room]) { show('stepCheck', false); show('intro', false); return; }
   $('ssid').textContent = SSID[room];
