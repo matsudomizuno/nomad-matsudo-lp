@@ -184,7 +184,7 @@ a{color:inherit}
   </section>
 
   <section class="cta">
-    <a class="btn" href="https://beds24.com/booking2.php?ownerid=129386&amp;referer=lp" target="_blank" rel="noopener" data-i18n="cta">空室を確認する</a>
+    <a class="btn" href="https://beds24.com/booking2.php?ownerid=129386&amp;referer=lp&amp;hideprop=247515" target="_blank" rel="noopener" data-i18n="cta">空室を確認する</a>
     <a class="back" href="/#reviews" data-i18n="back">← NOMAD 松戸宿のトップへ</a>
   </section>
 </main>
@@ -335,8 +335,14 @@ a{color:inherit}
     else src = sessionStorage.getItem('nomad_src');
   } catch (e) {}
   src = (src || '').toLowerCase().replace(/[^a-z0-9_]/g, '').slice(0, 16);
-  if (!src) return;
   var links = document.querySelectorAll('a[href*="beds24.com/booking2.php"]');
+  /* 表示中の言語で予約ページを開く */
+  Array.prototype.forEach.call(links, function (a) {
+    a.addEventListener('click', function () {
+      a.href = a.href.replace(/&lang=\w+/, '') + '&lang=' + (document.documentElement.lang || 'ja').slice(0, 2);
+    });
+  });
+  if (!src) return;
   Array.prototype.forEach.call(links, function (a) {
     a.setAttribute('href', a.getAttribute('href').replace(/([?&])referer=lp(?=&|$)/, '$1referer=lp-' + src));
   });

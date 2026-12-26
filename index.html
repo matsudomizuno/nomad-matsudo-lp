@@ -879,6 +879,22 @@ img { max-width: 100%; display: block; }
   font-weight: 500;
 }
 
+/* 空室検索（予約ページを開く前に、日付・泊数・人数を選ぶ） */
+.stay-search { background: var(--white); border: 1px solid #ece7de; border-radius: var(--radius-lg); padding: 24px 28px; margin: 0 0 40px; }
+.stay-search-title { font-family: var(--serif); font-size: 18px; color: var(--ink); margin: 0 0 14px; }
+.stay-search-row { display: grid; grid-template-columns: 1.5fr 1fr 1fr auto; gap: 14px; align-items: end; }
+.stay-search label { display: block; font-size: 13px; color: var(--text); min-width: 0; }
+.stay-search input, .stay-search select { display: block; width: 100%; min-width: 0; height: 48px; margin-top: 6px; padding: 0 12px; font: inherit; font-size: 16px; color: var(--ink); background: var(--bg); border: 1px solid #d9d2c5; border-radius: var(--radius); -webkit-appearance: none; appearance: none; }
+.stay-search select { padding-right: 34px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%23555' stroke-width='1.6'%3E%3Cpath d='M1 1.5l5 5 5-5'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 12px center; }
+.stay-search input:focus-visible, .stay-search select:focus-visible { outline: 2px solid var(--nomad-blue); outline-offset: 1px; }
+.stay-search .btn { height: 48px; padding: 0 28px; white-space: nowrap; }
+.stay-search-note { margin: 12px 0 0; font-size: 13px; line-height: 1.7; color: #666; }
+@media (max-width: 720px) {
+  .stay-search { padding: 20px; }
+  .stay-search-row { grid-template-columns: 1fr 1fr; }
+  .stay-search-row > :first-child, .stay-search .btn { grid-column: 1 / -1; }
+}
+
 /* ========================================
    REVIEWS
    ======================================== */
@@ -1524,7 +1540,7 @@ img { max-width: 100%; display: block; }
           東京駅30分圏。観光地ではなく、暮らしの構造で旅人を受け止める街。
         </p>
         <div class="hero-cta">
-          <a href="#rooms" class="btn btn-primary"
+          <a href="#stay-search" class="btn btn-primary"
             data-ja="空室を確認する"
             data-en="Check Availability"
             data-zh="查看空房"
@@ -1738,6 +1754,19 @@ img { max-width: 100%; display: block; }
             </div>
           </div>
         </div>
+        <form class="stay-search" id="stay-search">
+          <p class="stay-search-title" data-ja="空室と料金を調べる" data-en="Check dates and prices" data-zh="查询空房和价格" data-ko="빈방과 요금 확인">空室と料金を調べる</p>
+          <div class="stay-search-row">
+            <label for="ss-in"><span data-ja="チェックイン日" data-en="Check-in date" data-zh="入住日期" data-ko="체크인 날짜">チェックイン日</span>
+              <input type="date" id="ss-in"></label>
+            <label for="ss-n"><span data-ja="泊数" data-en="Nights" data-zh="晚数" data-ko="숙박 일수">泊数</span>
+              <select id="ss-n"></select></label>
+            <label for="ss-g"><span data-ja="人数" data-en="Guests" data-zh="人数" data-ko="인원">人数</span>
+              <select id="ss-g"></select></label>
+            <button type="submit" class="btn btn-primary" data-ja="空室を見る" data-en="See rooms" data-zh="查看空房" data-ko="빈방 보기">空室を見る</button>
+          </div>
+          <p class="stay-search-note" data-ja="日付が未定なら空欄のままで、空いている日から表示します。清掃費とサービス費を含む合計は、部屋を選ぶと表示されます。" data-en="No dates yet? Leave it blank to start from the first available day. The total with cleaning and service fees appears when you choose a room." data-zh="日期未定时请留空，将从最早有空房的日期开始显示。选择房间后，会显示包含清洁费和服务费的总额。" data-ko="날짜가 정해지지 않았다면 비워 두세요. 예약 가능한 첫 날짜부터 표시됩니다. 청소비와 서비스비를 포함한 총액은 객실을 선택하면 표시됩니다.">日付が未定なら空欄のままで、空いている日から表示します。清掃費とサービス費を含む合計は、部屋を選ぶと表示されます。</p>
+        </form>
         <div class="rooms-grid">
           <div class="room-card fade-in" id="room-m001">
             <div class="room-img">
@@ -2379,6 +2408,8 @@ img { max-width: 100%; display: block; }
       el.innerHTML = el.getAttribute('data-' + lang);
     });
 
+    if (window.updateBookingLinks) window.updateBookingLinks();
+
     // Update active button state
     document.querySelectorAll('.lang-btn[data-lang]').forEach(function (btn) {
       btn.classList.toggle('active', btn.getAttribute('data-lang') === lang);
@@ -2485,39 +2516,72 @@ img { max-width: 100%; display: block; }
     });
   }
 
-  /* Beds24 予約ページのチェックイン日を明示 -----------------------------
-     Beds24 は直前に検索した日付をセッションに保持するため、再訪時に古い
-     （すでに過去になった）日付が初期表示される。リンク側で毎回「本日＋7日」
-     を渡して上書きする。 */
+  /* Beds24 予約ページへのリンク ---------------------------------------------
+     日付は、上の検索欄で選んだときだけ渡す。渡さなければ Beds24 が最初の空室日で開く
+     （以前は「本日＋7日」を必ず渡しており、満室の表示から始まることが多かった）。
+     言語は lang で渡す。流入元は referer に残す：utm_source 付きで来た人は
+     lp-instagram などに上書きし、同じタブ内でゲストブックへ移っても引き継ぐ。
+     HIDE＝一覧に出さない部屋（301・返却）。 */
   (function () {
-    var d = new Date();
-    d.setDate(d.getDate() + 7);
-    var iso = d.getFullYear() + '-' +
-      ('0' + (d.getMonth() + 1)).slice(-2) + '-' +
-      ('0' + d.getDate()).slice(-2);
-    var links = document.querySelectorAll('a[href*="beds24.com/booking2.php"]');
-    Array.prototype.forEach.call(links, function (a) {
-      var href = a.getAttribute('href');
-      if (href.indexOf('checkin=') !== -1) return;
-      a.setAttribute('href', href + '&checkin=' + iso + '&numnight=1');
-    });
-  })();
-
-  /* 予約の流入元を Beds24 の予約元（referer）に残す -------------------------
-     リンクには referer=lp を直書き。utm_source 付きで来た人は lp-ig / lp-fb の
-     ように上書きし、同じタブ内でゲストブックへ移っても引き継ぐ。 */
-  (function () {
+    var HIDE = '247515', BIG_ROOM = '247506';  // BIG_ROOM＝6名以上で泊まれる唯一の部屋（201）
     var src = (location.search.match(/[?&]utm_source=([^&#]*)/) || [])[1];
     try {
       if (src) sessionStorage.setItem('nomad_src', src);
       else src = sessionStorage.getItem('nomad_src');
     } catch (e) {}
     src = (src || '').toLowerCase().replace(/[^a-z0-9_]/g, '').slice(0, 16);
-    if (!src) return;
-    var links = document.querySelectorAll('a[href*="beds24.com/booking2.php"]');
-    Array.prototype.forEach.call(links, function (a) {
-      a.setAttribute('href', a.getAttribute('href').replace(/([?&])referer=lp(?=&|$)/, '$1referer=lp-' + src));
+
+    var form = document.getElementById('stay-search');
+    var inp = document.getElementById('ss-in'), nSel = document.getElementById('ss-n'), gSel = document.getElementById('ss-g');
+    var links = [].slice.call(document.querySelectorAll('a[href*="beds24.com/booking2.php"]'));
+    var touched = false;
+
+    function pad(n) { return ('0' + n).slice(-2); }
+    var t = new Date();
+    inp.min = t.getFullYear() + '-' + pad(t.getMonth() + 1) + '-' + pad(t.getDate());
+
+    var UNIT = {
+      ja: ['泊', '泊', '名', '名'], en: [' night', ' nights', ' guest', ' guests'],
+      zh: ['晚', '晚', '人', '人'], ko: ['박', '박', '명', '명']
+    };
+    var nights = [];
+    for (var i = 1; i <= 30; i++) nights.push(i);
+    nights = nights.concat([45, 60, 90, 120, 150, 180]);
+    function fill(sel, vals, def, one, many) {
+      var v = sel.value || def;
+      sel.innerHTML = vals.map(function (x) { return '<option value="' + x + '">' + x + (x === 1 ? one : many) + '</option>'; }).join('');
+      sel.value = v;
+    }
+
+    function url(who) {
+      var q = who + '&referer=lp' + (src ? '-' + src : '') + '&lang=' + currentLang;
+      if (who.indexOf('ownerid') === 0) q += '&hideprop=' + HIDE;
+      if (inp.value && inp.value >= inp.min) q += '&checkin=' + inp.value + '&numnight=' + nSel.value;
+      if (touched) q += '&numadult=' + gSel.value;
+      return 'https://beds24.com/booking2.php?' + q;
+    }
+    window.updateBookingLinks = function () {
+      var u = UNIT[currentLang] || UNIT.ja;
+      fill(nSel, nights, '1', u[0], u[1]);
+      fill(gSel, [1, 2, 3, 4, 5, 6, 7, 8], '2', u[2], u[3]);
+      links.forEach(function (a) { a.href = url(a.getAttribute('href').match(/(?:propid|ownerid)=\d+/)[0]); });
+    };
+    function track(name, p) { if (window.gtag) window.gtag('event', name, p); }
+
+    form.addEventListener('change', function () { touched = true; window.updateBookingLinks(); });
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      touched = true;
+      window.updateBookingLinks();
+      track('booking_search', { nights: +nSel.value, guests: +gSel.value, has_date: inp.value ? 'yes' : 'no' });
+      window.open(url(+gSel.value > 5 ? 'propid=' + BIG_ROOM : 'ownerid=129386'), '_blank', 'noopener');
     });
+    links.forEach(function (a) {
+      a.addEventListener('click', function () {
+        track('booking_click', { target: a.getAttribute('href').match(/(?:propid|ownerid)=\d+/)[0], has_date: inp.value ? 'yes' : 'no' });
+      });
+    });
+    window.updateBookingLinks();
   })();
 
 })();
