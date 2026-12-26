@@ -889,7 +889,29 @@ img { max-width: 100%; display: block; }
 .stay-search input:focus-visible, .stay-search select:focus-visible { outline: 2px solid var(--nomad-blue); outline-offset: 1px; }
 .stay-search .btn { height: 48px; padding: 0 28px; white-space: nowrap; }
 .stay-search-note { margin: 12px 0 0; font-size: 13px; line-height: 1.7; color: #666; }
+.stay-results { margin-top: 20px; padding-top: 20px; border-top: 1px solid #ece7de; }
+.stay-results[hidden] { display: none; }
+.stay-results p { margin: 0; font-size: 14px; line-height: 1.8; color: var(--text); }
+.stay-results .sr-cond { margin-bottom: 14px; }
+.sr-list { list-style: none; margin: 0 0 14px; padding: 0; }
+.sr-room { display: grid; grid-template-columns: 112px 1fr auto auto; gap: 18px; align-items: center; padding: 12px 0; border-bottom: 1px solid #ece7de; color: var(--ink); text-decoration: none; }
+.sr-list li:first-child .sr-room { border-top: 1px solid #ece7de; }
+.sr-room:hover, .sr-room:focus-visible { background: var(--bg); }
+.sr-room img { width: 112px; height: 76px; object-fit: cover; border-radius: var(--radius); display: block; }
+.sr-name { font-family: var(--serif); font-size: 17px; line-height: 1.5; }
+.sr-name small { display: block; font-family: var(--sans); font-size: 13px; color: #666; }
+.sr-price { text-align: right; font-size: 13px; color: #666; white-space: nowrap; }
+.sr-price b { display: block; font-size: 21px; line-height: 1.4; color: var(--ink); font-variant-numeric: tabular-nums; }
+.sr-go { padding: 10px 18px; font-size: 14px; font-weight: 500; color: var(--white); background: var(--warm); border-radius: var(--radius); white-space: nowrap; }
+.stay-results .sr-off { font-size: 13px; color: #666; }
+.stay-results a.sr-link { color: var(--ink); text-underline-offset: 4px; }
 @media (max-width: 720px) {
+  .sr-room { grid-template-columns: 84px minmax(0, 1fr); gap: 6px 14px; }
+  .sr-room img { width: 84px; height: 84px; grid-row: 1 / 3; }
+  .sr-price { text-align: left; white-space: normal; }
+  .sr-price b { display: inline-block; margin: 0 6px; }
+  .sr-incl { display: block; }
+  .sr-go { grid-column: 1 / -1; text-align: center; }
   .stay-search { padding: 20px; }
   .stay-search-row { grid-template-columns: 1fr 1fr; }
   .stay-search-row > :first-child, .stay-search .btn { grid-column: 1 / -1; }
@@ -1765,7 +1787,8 @@ img { max-width: 100%; display: block; }
               <select id="ss-g"></select></label>
             <button type="submit" class="btn btn-primary" data-ja="空室を見る" data-en="See rooms" data-zh="查看空房" data-ko="빈방 보기">空室を見る</button>
           </div>
-          <p class="stay-search-note" data-ja="日付が未定なら空欄のままで、空いている日から表示します。清掃費とサービス費を含む合計は、部屋を選ぶと表示されます。" data-en="No dates yet? Leave it blank to start from the first available day. The total with cleaning and service fees appears when you choose a room." data-zh="日期未定时请留空，将从最早有空房的日期开始显示。选择房间后，会显示包含清洁费和服务费的总额。" data-ko="날짜가 정해지지 않았다면 비워 두세요. 예약 가능한 첫 날짜부터 표시됩니다. 청소비와 서비스비를 포함한 총액은 객실을 선택하면 표시됩니다.">日付が未定なら空欄のままで、空いている日から表示します。清掃費とサービス費を含む合計は、部屋を選ぶと表示されます。</p>
+          <p class="stay-search-note" data-ja="日付を選ぶと、清掃費とサービス費を含む合計額を部屋ごとに表示します。日付が未定なら空欄のままで、空いている日から確認できます。" data-en="Choose a date to see the total for each room, including cleaning and service fees. No dates yet? Leave it blank to start from the first available day." data-zh="选择日期后，会显示各房间包含清洁费和服务费的总额。日期未定时请留空，可从最早有空房的日期开始查看。" data-ko="날짜를 선택하면 청소비와 서비스비를 포함한 총액이 객실별로 표시됩니다. 날짜가 정해지지 않았다면 비워 두세요. 예약 가능한 첫 날짜부터 확인할 수 있습니다.">日付を選ぶと、清掃費とサービス費を含む合計額を部屋ごとに表示します。日付が未定なら空欄のままで、空いている日から確認できます。</p>
+          <div class="stay-results" id="stay-results" aria-live="polite" hidden></div>
         </form>
         <div class="rooms-grid">
           <div class="room-card fade-in" id="room-m001">
@@ -1800,7 +1823,7 @@ img { max-width: 100%; display: block; }
               <span class="room-type-tag" data-ja="おふたりに" data-en="For couples" data-zh="情侣·两人" data-ko="두 분께">おふたりに</span>
               <h3 data-ja="302号室 / 1DK" data-en="Room 302 / 1DK" data-zh="302室 / 1DK" data-ko="302호 / 1DK">302号室 / 1DK</h3>
               <div class="room-rating">&#9733; 4.69</div>
-              <p data-ja="ダブルベッド（2026/9/1より） / カップル向け / 最大3名" data-en="Double bed (from 1 Sep 2026) / For couples / Up to 3" data-zh="双人床（2026年9月1日起） / 情侣首选 / 最多3人" data-ko="더블베드(2026년 9월 1일부터) / 커플 추천 / 최대 3명">ダブルベッド（2026/9/1より） / カップル向け / 最大3名</p>
+              <p data-ja="ダブルベッド / カップル向け / 最大3名" data-en="Double bed / For couples / Up to 3" data-zh="双人床 / 情侣首选 / 最多3人" data-ko="더블베드 / 커플 추천 / 최대 3명">ダブルベッド / カップル向け / 最大3名</p>
               <a href="https://beds24.com/booking2.php?propid=247510&amp;referer=lp" target="_blank" rel="noopener" class="room-book-btn" data-ja="この部屋を予約" data-en="Book this room" data-zh="预订此房" data-ko="이 방 예약">この部屋を予約</a>
             </div>
           </div>
@@ -2565,15 +2588,101 @@ img { max-width: 100%; display: block; }
       fill(nSel, nights, '1', u[0], u[1]);
       fill(gSel, [1, 2, 3, 4, 5, 6, 7, 8], '2', u[2], u[3]);
       links.forEach(function (a) { a.href = url(a.getAttribute('href').match(/(?:propid|ownerid)=\d+/)[0]); });
+      if (box) draw();
     };
     function track(name, p) { if (window.gtag) window.gtag('event', name, p); }
 
-    form.addEventListener('change', function () { touched = true; window.updateBookingLinks(); });
+    /* 検索結果：部屋ごとの合計額（/api/rooms が Beds24 から取る） */
+    var box = document.getElementById('stay-results'), last = null, seq = 0;
+    var TXT = {
+      ja: { load: '空室と合計額を調べています…', total: '合計', incl: '清掃費・サービス費込み', go: '予約へ進む',
+            full: '空いていない部屋：', cap: '定員を超える部屋：', min: '泊から予約できる部屋：', none: 'この日程で空いている部屋はありません。日付か泊数を変えてお試しください。',
+            fail: '合計額を取得できませんでした。', link: '予約ページで空室を見る', sep: '、' },
+      en: { load: 'Checking rooms and totals…', total: 'Total', incl: 'incl. cleaning & service fees', go: 'Continue to book',
+            full: 'Not available: ', cap: 'Too small for your group: ', min: '-night minimum: ', none: 'No rooms are available for these dates. Please try another date or number of nights.',
+            fail: 'We could not load the totals.', link: 'See rooms on the booking page', sep: ', ' },
+      zh: { load: '正在查询空房和总额…', total: '总额', incl: '含清洁费和服务费', go: '前往预订',
+            full: '没有空房：', cap: '超过入住人数上限：', min: '晚起可预订：', none: '该日期没有空房。请更改日期或晚数后再试。',
+            fail: '无法获取总额。', link: '在预订页面查看空房', sep: '、' },
+      ko: { load: '빈방과 총액을 확인하고 있습니다…', total: '총액', incl: '청소비·서비스비 포함', go: '예약하기',
+            full: '예약 불가: ', cap: '정원을 초과하는 객실: ', min: '박부터 예약 가능: ', none: '이 일정에는 빈방이 없습니다. 날짜나 숙박 일수를 바꿔 보세요.',
+            fail: '총액을 불러오지 못했습니다.', link: '예약 페이지에서 빈방 보기', sep: ', ' }
+    };
+    function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; }
+    function card(prop) { var a = document.querySelector('.room-card a[href*="propid=' + prop + '"]'); return a && a.closest('.room-card'); }
+    function label(node) { return (node.getAttribute('data-' + currentLang) || node.textContent).replace(/&amp;/g, '&'); }
+    function roomName(c) { return label(c.querySelector('h3')); }
+    function listLink() {
+      var a = el('a', 'sr-link', TXT[currentLang].link);
+      a.href = url('ownerid=129386'); a.target = '_blank'; a.rel = 'noopener';
+      return a;
+    }
+    function draw() {
+      if (!last) { box.hidden = true; return; }
+      var t = TXT[currentLang], u = UNIT[currentLang];
+      box.hidden = false; box.textContent = '';
+      if (last.state === 'load') { box.appendChild(el('p', '', t.load)); return; }
+      if (last.state === 'fail') { var f = el('p', '', t.fail + ' '); f.appendChild(listLink()); box.appendChild(f); return; }
+      var n = last.nights, g = last.guests, free = [], off = { full: [], capacity: [] }, mins = {};
+      var d = new Date(last.checkin + 'T00:00:00').toLocaleDateString({ ja: 'ja-JP', en: 'en-GB', zh: 'zh-CN', ko: 'ko-KR' }[currentLang], { year: 'numeric', month: 'short', day: 'numeric', weekday: 'short' });
+      box.appendChild(el('p', 'sr-cond', d + ' / ' + n + (n === 1 ? u[0] : u[1]) + ' / ' + g + (g === 1 ? u[2] : u[3])));
+      Object.keys(last.rooms).forEach(function (prop) {
+        var r = last.rooms[prop], c = card(prop);
+        if (!c) return;
+        if (r.state === 'free') free.push({ prop: prop, total: r.total, card: c });
+        else if (r.state === 'min') (mins[r.min] = mins[r.min] || []).push(roomName(c));
+        else off[r.state].push(roomName(c));
+      });
+      free.sort(function (a, b) { return a.total - b.total; });
+      if (free.length) {
+        var ul = el('ul', 'sr-list');
+        free.forEach(function (r) {
+          var li = el('li'), a = el('a', 'sr-room'), img = el('img'), src0 = r.card.querySelector('img');
+          a.href = url('propid=' + r.prop); a.target = '_blank'; a.rel = 'noopener';
+          img.src = src0.getAttribute('src'); img.alt = '';
+          var name = el('span', 'sr-name', roomName(r.card));
+          name.appendChild(el('small', '', label(r.card.querySelector('.room-info > p'))));
+          var price = el('span', 'sr-price', t.total);
+          price.appendChild(el('b', '', '¥' + r.total.toLocaleString('en-US')));
+          price.appendChild(el('span', 'sr-incl', t.incl));
+          [img, name, price, el('span', 'sr-go', t.go)].forEach(function (x) { a.appendChild(x); });
+          a.addEventListener('click', function () { track('booking_click', { target: 'propid=' + r.prop, has_date: 'yes', from: 'results' }); });
+          li.appendChild(a); ul.appendChild(li);
+        });
+        box.appendChild(ul);
+      } else if (!Object.keys(mins).length) {
+        box.appendChild(el('p', '', t.none));
+      }
+      Object.keys(mins).forEach(function (m) { box.appendChild(el('p', 'sr-off', m + t.min + mins[m].join(t.sep))); });
+      if (off.full.length) box.appendChild(el('p', 'sr-off', t.full + off.full.join(t.sep)));
+      if (off.capacity.length) box.appendChild(el('p', 'sr-off', t.cap + off.capacity.join(t.sep)));
+    }
+    function search() {
+      var my = ++seq, q = { checkin: inp.value, nights: +nSel.value, guests: +gSel.value };
+      var ctl = window.AbortController ? new AbortController() : null;
+      var timer = setTimeout(function () { if (ctl) ctl.abort(); }, 15000);
+      last = { state: 'load' }; draw();
+      fetch('/api/rooms?checkin=' + q.checkin + '&nights=' + q.nights + '&guests=' + q.guests, ctl ? { signal: ctl.signal } : {})
+        .then(function (r) { return r.json(); })
+        .then(function (r) {
+          if (my !== seq) return;
+          if (!r.ok) throw new Error(r.error);
+          last = { state: 'done', checkin: q.checkin, nights: q.nights, guests: q.guests, rooms: r.rooms };
+          draw();
+          track('booking_results', { free: Object.keys(r.rooms).filter(function (k) { return r.rooms[k].state === 'free'; }).length });
+        })
+        .catch(function () { if (my === seq) { last = { state: 'fail' }; draw(); track('booking_results_error', {}); } })
+        .then(function () { clearTimeout(timer); });
+    }
+
+    // 条件を変えたら、前の条件の金額を残さない
+    form.addEventListener('change', function () { touched = true; seq++; last = null; draw(); window.updateBookingLinks(); });
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       touched = true;
       window.updateBookingLinks();
       track('booking_search', { nights: +nSel.value, guests: +gSel.value, has_date: inp.value ? 'yes' : 'no' });
+      if (inp.value) { search(); return; }  // 日付なしは、最初の空室日で開くBeds24の一覧へ
       window.open(url(+gSel.value > 5 ? 'propid=' + BIG_ROOM : 'ownerid=129386'), '_blank', 'noopener');
     });
     links.forEach(function (a) {
