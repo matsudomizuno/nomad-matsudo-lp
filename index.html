@@ -5,12 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="msvalidate.01" content="771764200E1EF0DACE52DF64784607A6" />
   <title>NOMAD 松戸宿｜松戸駅徒歩8分の民泊（キッチン付き1DK〜1LDK・最大8名）</title>
-  <meta name="description" content="400年前から旅人を迎える街、松戸に泊まる。松戸駅徒歩8分・全6室の民泊（1DK中心 / 1LDKあり）。キッチン・洗濯機・Wi-Fi完備。1泊から最長180泊まで、出張・観光・長期滞在に。成田空港54分／羽田76分。公式サイト予約はチェックアウト12:00まで（通常11:00）。 Private guest house-style apartments near Matsudo Station, Chiba.">
+  <meta name="description" content="400年前から旅人を迎える街、松戸に泊まる。松戸駅徒歩8分・全5室の民泊（1DK中心 / 1LDKあり）。キッチン・洗濯機・Wi-Fi完備。1泊から最長180泊まで、出張・観光・長期滞在に。成田空港54分／羽田76分。公式サイト予約はチェックアウト12:00まで（通常11:00）。 Private guest house-style apartments near Matsudo Station, Chiba.">
   <meta property="og:title" content="NOMAD 松戸宿｜松戸駅徒歩8分の民泊（キッチン付き1DK〜1LDK・最大8名）">
-  <meta property="og:description" content="400年前から旅人を迎えてきた松戸で、暮らすように過ごす。松戸駅徒歩8分・全6室（1DK中心 / 1LDKあり）。">
+  <meta property="og:description" content="400年前から旅人を迎えてきた松戸で、暮らすように過ごす。松戸駅徒歩8分・全5室（1DK中心 / 1LDKあり）。">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://nomadmatsudo.com">
-  <meta property="og:image" content="https://nomadmatsudo.com/img/ogp-2026-10.jpg">
+  <meta property="og:image" content="https://nomadmatsudo.com/img/ogp-2026-12.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:locale" content="ja_JP">
@@ -30,7 +30,7 @@
     "@context": "https://schema.org",
     "@type": "LodgingBusiness",
     "name": "NOMAD 松戸宿",
-    "description": "松戸駅徒歩8分、キッチン・洗濯機付きの1DK〜1LDK全6室の民泊（住宅宿泊事業）。1室で最大8名まで泊まれる1LDK（201号室・63㎡）があり、家族・友人グループの滞在に向く。1泊から最長180泊まで。セルフチェックイン。公式サイトからの直接予約は、チェックアウトが12:00まで（通常11:00・申込不要）。",
+    "description": "松戸駅徒歩8分、キッチン・洗濯機付きの1DK〜1LDK全5室の民泊（住宅宿泊事業）。1室で最大8名まで泊まれる1LDK（201号室・63㎡）があり、家族・友人グループの滞在に向く。1泊から最長180泊まで。セルフチェックイン。公式サイトからの直接予約は、チェックアウトが12:00まで（通常11:00・申込不要）。",
     "url": "https://nomadmatsudo.com",
     "address": {
       "@type": "PostalAddress",
@@ -52,7 +52,7 @@
       "availability": "https://schema.org/InStock",
       "url": "https://nomadmatsudo.com/"
     },
-    "numberOfRooms": 6,
+    "numberOfRooms": 5,
     "checkinTime": "15:00",
     "checkoutTime": "11:00",
     "sameAs": [
@@ -112,19 +112,6 @@
         "occupancy": {
           "@type": "QuantitativeValue",
           "maxValue": 8
-        }
-      },
-      {
-        "@type": "Apartment",
-        "name": "301号室（1DK・30㎡）",
-        "floorSize": {
-          "@type": "QuantitativeValue",
-          "value": 30,
-          "unitCode": "MTK"
-        },
-        "occupancy": {
-          "@type": "QuantitativeValue",
-          "maxValue": 5
         }
       },
       {
@@ -325,7 +312,7 @@ img { max-width: 100%; display: block; }
   filter: none;
 }
 
-.nav { display: flex; align-items: center; gap: 28px; }
+.nav { display: flex; align-items: center; gap: 28px; margin-left: auto; margin-right: 28px; }
 .nav-link {
   font-size: 13px;
   font-weight: 500;
@@ -1428,14 +1415,11 @@ img { max-width: 100%; display: block; }
     border-bottom: 1px solid rgba(0,0,0,0.04);
     font-size: 15px;
   }
-  .lang-switcher {
-    margin-top: 12px;
-    align-self: flex-start;
-  }
-  .lang-btn {
-    color: var(--text) !important;
-    border-color: var(--text-light) !important;
-  }
+  .nav { margin: 0; }
+  .header-inner { padding: 0 16px; }
+  .logo-img { height: 26px; }
+  .lang-switcher { margin-left: auto; margin-right: 12px; gap: 3px; }
+  .lang-btn { padding: 8px 6px; opacity: 0.85; white-space: nowrap; letter-spacing: 0; }
   .hamburger { display: flex; }
 
   /* Hero */
@@ -1463,7 +1447,8 @@ img { max-width: 100%; display: block; }
   /* Reviews */
   .review-badges { flex-direction: column; align-items: center; }
   .repeater-grid { grid-template-columns: 1fr; }
-  .reviews-grid { grid-template-columns: 1fr; }
+  .review-author { flex-wrap: wrap; }
+  .reviews-grid { grid-template-columns: minmax(0, 1fr); }
 
   /* Philosophy */
   .philosophy-principles { grid-template-columns: 1fr; }
@@ -1521,13 +1506,13 @@ img { max-width: 100%; display: block; }
         <a href="#access" class="nav-link" data-ja="アクセス" data-en="Access" data-zh="交通" data-ko="오시는 길">アクセス</a>
         <a href="#faq" class="nav-link" data-ja="FAQ" data-en="FAQ" data-zh="FAQ" data-ko="FAQ">FAQ</a>
         <a href="#contact" class="nav-link" data-ja="お問い合わせ" data-en="Contact" data-zh="联系我们" data-ko="문의">お問い合わせ</a>
-        <div class="lang-switcher">
-          <button class="lang-btn active" data-lang="ja">JA</button>
-          <button class="lang-btn" data-lang="en">EN</button>
-          <button class="lang-btn" data-lang="zh">中文</button>
-          <button class="lang-btn" data-lang="ko">한국어</button>
-        </div>
       </nav>
+      <div class="lang-switcher" role="group" aria-label="Language">
+        <button class="lang-btn active" data-lang="ja">JA</button>
+        <button class="lang-btn" data-lang="en">EN</button>
+        <button class="lang-btn" data-lang="zh">中文</button>
+        <button class="lang-btn" data-lang="ko">한국어</button>
+      </div>
       <button class="hamburger" id="hamburger" aria-label="Menu">
         <span></span><span></span><span></span>
       </button>
@@ -1743,14 +1728,14 @@ img { max-width: 100%; display: block; }
       <div class="container">
         <div class="section-header">
           <span class="section-tag" data-ja="施設・ご予約" data-en="Rooms & Booking" data-zh="房间·预订" data-ko="시설·예약">施設・ご予約</span>
-          <h2 class="section-title" data-ja="全6室。松戸駅 徒歩8分。" data-en="6 rooms. 8 min from Matsudo Station." data-zh="全6间。距松户站步行8分钟。" data-ko="전 6실. 마쓰도역 도보 8분.">全6室。松戸駅 徒歩8分。</h2>
+          <h2 class="section-title" data-ja="全5室。松戸駅 徒歩8分。" data-en="5 rooms. 8 min from Matsudo Station." data-zh="全5间。距松户站步行8分钟。" data-ko="전 5실. 마쓰도역 도보 8분.">全5室。松戸駅 徒歩8分。</h2>
         </div>
         <p class="section-lead" style="text-align:center; max-width:640px; margin:0 auto 40px; font-size:15px; color:var(--text-light); line-height:1.8;"
-          data-ja="おふたりでのご旅行には1DK、3名以上のご家族・グループには最大8名の1LDKがゆとりがあります。長めのご滞在には、仕事スペースを備えたお部屋もご用意しています。"
-          data-en="For two, a 1DK is ideal. For families and groups of three or more, the 1LDK sleeps up to 8 with room to spare. For longer stays, one of our rooms has a dedicated work space."
-          data-zh="两人出行推荐1DK；3人以上的家庭·团体，最多可住8人的1LDK更为宽敞。若计划长住，也有配备办公空间的房型。"
-          data-ko="두 분의 여행에는 1DK, 3명 이상의 가족·그룹에는 최대 8명까지 묵을 수 있는 1LDK가 여유롭습니다. 오래 머무신다면 업무 공간을 갖춘 객실도 있습니다.">
-          おふたりでのご旅行には1DK、3名以上のご家族・グループには最大8名の1LDKがゆとりがあります。長めのご滞在には、仕事スペースを備えたお部屋もご用意しています。
+          data-ja="おふたりでのご旅行には1DK、3名以上のご家族・グループには最大8名の1LDKがゆとりがあります。長めのご滞在も最長180泊まで、キッチンと洗濯機つきのお部屋でお過ごしいただけます。"
+          data-en="For two, a 1DK is ideal. For families and groups of three or more, the 1LDK sleeps up to 8 with room to spare. Longer stays are welcome too — up to 180 nights, with a kitchen and washing machine in every room."
+          data-zh="两人出行推荐1DK；3人以上的家庭·团体，最多可住8人的1LDK更为宽敞。长住最多180晚，每间客房均配有厨房和洗衣机。"
+          data-ko="두 분의 여행에는 1DK, 3명 이상의 가족·그룹에는 최대 8명까지 묵을 수 있는 1LDK가 여유롭습니다. 장기 체류도 최대 180박까지, 모든 객실에 주방과 세탁기가 있어 편하게 지내실 수 있습니다.">
+          おふたりでのご旅行には1DK、3名以上のご家族・グループには最大8名の1LDKがゆとりがあります。長めのご滞在も最長180泊まで、キッチンと洗濯機つきのお部屋でお過ごしいただけます。
         </p>
         <!-- 公式サイト予約の特典バナー -->
         <div class="best-price-banner fade-in">
@@ -1849,18 +1834,6 @@ img { max-width: 100%; display: block; }
               <div class="room-rating">&#9733; 4.70</div>
               <p data-ja="落ち着いた淡色 / カップル・ファミリー / 最大4名" data-en="Calm, soft tones / Couples &amp; families / Up to 4" data-zh="柔和沉静 / 情侣·家庭 / 最多4人" data-ko="은은하고 차분 / 커플·가족 / 최대 4명">落ち着いた淡色 / カップル・ファミリー / 最大4名</p>
               <a href="https://beds24.com/booking2.php?propid=247514&amp;referer=lp" target="_blank" rel="noopener" class="room-book-btn" data-ja="この部屋を予約" data-en="Book this room" data-zh="预订此房" data-ko="이 방 예약">この部屋を予約</a>
-            </div>
-          </div>
-          <div class="room-card fade-in" id="room-m056">
-            <div class="room-img">
-              <img src="img/room-m056.jpg" alt="301号室 室内" width="720" height="480" loading="lazy">
-            </div>
-            <div class="room-info">
-              <span class="room-type-tag" data-ja="長期滞在・割引あり" data-en="Long stay · discount" data-zh="长住优惠" data-ko="장기 체류·할인">長期滞在・割引あり</span>
-              <h3 data-ja="301号室 / 1DK" data-en="Room 301 / 1DK" data-zh="301室 / 1DK" data-ko="301호 / 1DK">301号室 / 1DK</h3>
-              <div class="room-rating">&#9733; 4.65</div>
-              <p data-ja="長期割引あり / 仕事スペース / 最大5名" data-en="Long-stay discount / Work space / Up to 5" data-zh="长住优惠 / 办公空间 / 最多5人" data-ko="장기 할인 / 업무 공간 / 최대 5명">長期割引あり / 仕事スペース / 最大5名</p>
-              <a href="https://beds24.com/booking2.php?propid=247515&amp;referer=lp" target="_blank" rel="noopener" class="room-book-btn" data-ja="この部屋を予約" data-en="Book this room" data-zh="预订此房" data-ko="이 방 예약">この部屋を予約</a>
             </div>
           </div>
         </div>
@@ -2079,7 +2052,7 @@ img { max-width: 100%; display: block; }
         </div>
 
         <div class="reviews-note fade-in" style="text-align:center; margin-top:28px;">
-          <p style="font-size:15px; color:var(--text-light); margin-bottom:20px;"
+          <p style="font-size:15px; color:var(--text-light); margin-bottom:20px; overflow-wrap:anywhere;"
              data-ja="10年間・これまで運営してきた全物件・全プラットフォーム（Airbnb・Expedia・Hotels.com・Agoda・Booking.com）の累計で5,230件以上のレビュー。"
              data-en="5,230+ reviews in total, cumulative across every property we have operated over 10 years and all platforms (Airbnb, Expedia, Hotels.com, Agoda, Booking.com)."
              data-zh="10年间、我们运营过的所有房源、所有平台（Airbnb·Expedia·Hotels.com·Agoda·Booking.com）累计超过5,230条评价。"
@@ -2329,6 +2302,11 @@ img { max-width: 100%; display: block; }
                data-ko="문의 양식으로">
               お問い合わせフォームへ
             </a>
+            <p style="margin-top:18px; font-size:13px; line-height:1.9; color:var(--text-light);">
+              <a href="owners-ja.html" lang="ja" style="text-decoration:underline;">民泊の管理をお考えの方へ（日本語）</a>
+              <span aria-hidden="true">｜</span>
+              <a href="owners.html" lang="en" style="text-decoration:underline;">For property owners (English)</a>
+            </p>
           </div>
 
           <!-- メール直接連絡 -->
@@ -2396,9 +2374,9 @@ img { max-width: 100%; display: block; }
           </ul>
         </div>
         <div class="footer-links">
-          <h4 data-ja="関連サイト" data-en="Related" data-zh="相关网站" data-ko="관련 사이트">関連サイト</h4>
+          <h4 data-ja="管理業務" data-en="Property management" data-zh="物业管理" data-ko="숙소 관리">管理業務</h4>
           <ul>
-            <li><a href="https://matsudobase.com/" target="_blank" rel="noopener" data-ja="MATSUDO BASE 89（マンスリー）" data-en="MATSUDO BASE 89 (Monthly)" data-zh="MATSUDO BASE 89（月租）" data-ko="MATSUDO BASE 89(먼슬리)">MATSUDO BASE 89（マンスリー）</a></li>
+            <li><a href="owners.html" lang="en">For property owners</a></li>
           </ul>
         </div>
       </div>
@@ -2440,10 +2418,13 @@ img { max-width: 100%; display: block; }
 
   }
 
+  function remember(lang) { try { localStorage.setItem('nomad_lang', lang); } catch (e) {} }
+
   // Bind lang buttons
   document.querySelectorAll('.lang-btn[data-lang]').forEach(function (btn) {
     btn.addEventListener('click', function () {
       switchLang(btn.getAttribute('data-lang'));
+      remember(btn.getAttribute('data-lang'));
     });
   });
 
@@ -2451,6 +2432,13 @@ img { max-width: 100%; display: block; }
   var hashLang = window.location.hash.replace('#', '');
   if (['en', 'zh', 'ko'].indexOf(hashLang) !== -1) {
     switchLang(hashLang);
+  } else if (!/bot|crawl|spider|slurp|lighthouse/i.test(navigator.userAgent)) {
+    // 前に選んだ言語 → なければ端末の言語（日・英・中・韓以外は英語）。検索ロボットには日本語のまま出す
+    var saved = null;
+    try { saved = localStorage.getItem('nomad_lang'); } catch (e) {}
+    var dev = (navigator.language || 'ja').toLowerCase().slice(0, 2);
+    var first = ['ja', 'en', 'zh', 'ko'].indexOf(saved) !== -1 ? saved : (['ja', 'en', 'zh', 'ko'].indexOf(dev) !== -1 ? dev : 'en');
+    if (first !== 'ja') switchLang(first);
   }
 
   // Expose for testing

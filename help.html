@@ -80,7 +80,7 @@ ko:{n:'한국어',home:'1층에서 101호를 지나 왼쪽으로 돌면 개인 �
  staffH:'직원에게 연락하기',room:'객실',name:'예약자 이름',what:'문제 내용',send:'직원에게 보내기',priv:'내용은 AI 답변과 직원 대응에만 사용합니다. 대화는 최대 6시간 후 삭제됩니다.',
  sent:'직원에게 보냈습니다. 답변은 이 화면에 표시됩니다. 페이지를 닫지 말고 기다려 주세요.',tel:'급한데 답이 없으면 전화 +81 80-5989-3393',sos:'화재·부상은 119, 범죄·위험은 110.',
  eAi:'답변하지 못했습니다. 아래에서 직원에게 연락해 주세요.',eLim:'이용 횟수를 초과했습니다. 급하면 +81 80-5989-3393으로 전화해 주세요.',eNet:'보내지 못했습니다. 다시 시도해 주세요.',me:'나',bot:'AI',st:'직원'}};
-var ROOMS=['101','201','301','302','305','306'],$=function(i){return document.getElementById(i)},ss=window.sessionStorage;
+var ROOMS=['101','201','302','305','306'],$=function(i){return document.getElementById(i)},ss=window.sessionStorage;
 var from=(new URLSearchParams(location.search).get('from')||'').slice(0,1),nl=(navigator.language||'').slice(0,2),lang=T[nl]?nl:'en',room='',sid='',seen=0,timer=null,until=0;
 try{lang=T[ss.getItem('hl')]?ss.getItem('hl'):lang}catch(e){}
 Object.keys(T).forEach(function(k){var b=document.createElement('button');b.type='button';b.textContent=T[k].n;b.lang=k;b.onclick=function(){lang=k;try{ss.setItem('hl',k)}catch(e){}draw()};b.dataset.l=k;$('lang').append(b)});
