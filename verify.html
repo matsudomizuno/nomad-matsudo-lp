@@ -27,11 +27,27 @@
   video, img.shot{ width:100%; border-radius:10px; background:#000; margin-top:8px; display:none; }
   .hidden{ display:none; }
   .ssid{ font-weight:700; font-size:17px; }
+  /* 備え付けのタブレット（?kiosk=1）の待ち受け画面 */
+  #idle{ min-height:100vh; background:#1f2a24; color:#f4f1ea; text-align:center; padding:28px 20px; }
+  #idle h1{ color:#f4f1ea; font-size:26px; margin:0 0 6px; }
+  #idle p{ margin:4px 0; line-height:1.7; }
+  #idleLangs{ display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:12px; max-width:640px; margin:22px auto; }
+  #idleLangs button{ margin:0; padding:18px 10px; font-size:19px; background:#f4f1ea; color:#1f2a24; }
+  #bcode{ font-size:56px; font-weight:700; letter-spacing:.12em; }
+  #bmsg{ font-size:13px; opacity:.75; white-space:pre-line; }
   footer{ margin-top:24px; font-size:12px; color:var(--sub); line-height:1.7; }
 </style>
 </head>
 <body>
-<main>
+<div id="idle" class="hidden">
+  <h1>本人確認 / ID Check</h1>
+  <p>日本国籍ではない方は、お一人ずつ撮影をお願いします（約1分）</p>
+  <p>Guests without Japanese nationality: one person at a time, about 1 minute</p>
+  <div id="idleLangs"></div>
+  <p id="bcode" class="hidden"></p>
+  <p id="bmsg"></p>
+</div>
+<main id="main">
   <div class="lang">
     <select id="lang" aria-label="Language">
       <option value="ja">日本語</option>
@@ -344,7 +360,8 @@
   var room = (new URLSearchParams(location.search).get('room') || '').toUpperCase();
   var $ = function (id) { return document.getElementById(id); };
   var show = function (id, on) { $(id).classList.toggle('hidden', !on); };
-  var geo = null, face = null, pass = null, shotAt = {}, state = 'checking';
+  var geo = null, face = null, pass = null, shotAt = {}, state = 'checking', gen = 0;
+  var kiosk = new URLSearchParams(location.search).get('kiosk') === '1';
 
   function apply() {
     document.documentElement.lang = HTML_LANG[L];
@@ -378,7 +395,8 @@
   }
 
   function check() {
-    show('offsite', false);
+    var g0 = gen; // 待ち受けに戻ったあとに届いた返事は使わない（備え付けのタブレット）
+    show('offsite', false); show('geoAsk', false);
     state = 'checking'; $('checkMsg').textContent = t('checking');
     if (!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia)) {
       state = ''; $('checkMsg').textContent = ''; show('nocam', true); return;
@@ -387,6 +405,7 @@
       geo = g;
       return api({ action: 'check', geo: g });
     }).then(function (res) {
+      if (g0 !== gen) return;
       if (res.ok && res.onsite) {
         state = 'onsite'; $('checkMsg').textContent = t('onsite');
         show('form', true);
@@ -396,6 +415,7 @@
         show('offsite', true);
       }
     }).catch(function () {
+      if (g0 !== gen) return;
       state = ''; $('checkMsg').textContent = t('neterr');
       show('offsite', true);
     });
@@ -406,13 +426,15 @@
     var video = $(prefix + 'Video'), img = $(prefix + 'Shot'), stream = null;
     function stop() { if (stream) { stream.getTracks().forEach(function (tr) { tr.stop(); }); stream = null; } }
     function start() {
+      var g0 = gen;
       navigator.mediaDevices.getUserMedia({ video: { facingMode: facing, width: { ideal: 1920 } }, audio: false })
         .then(function (s) {
+          if (g0 !== gen) { s.getTracks().forEach(function (tr) { tr.stop(); }); throw 0; }
           stream = s; video.srcObject = s; video.style.display = 'block'; img.style.display = 'none';
           return video.play();
         }).then(function () {
           show(prefix + 'Start', false); show(prefix + 'Take', true); show(prefix + 'Retake', false);
-        }).catch(function () { alert(t('camErr')); });
+        }).catch(function () { if (g0 === gen) alert(t('camErr')); });
     }
     $(prefix + 'Start').onclick = start;
     $(prefix + 'Retake').onclick = function () { setter(null); refresh(); start(); };
@@ -433,16 +455,20 @@
   var stopFace = camera('face', 'user', function (d) { face = d; });
   var stopPass = camera('pass', 'environment', function (d) { pass = d; });
 
+  var sending = false;
   function refresh() { $('submit').disabled = !(face && pass && $('name').value.trim()); }
   $('name').addEventListener('input', refresh);
 
   $('submit').onclick = function () {
-    var btn = this; btn.disabled = true;
+    var btn = this, g0 = gen; btn.disabled = true; sending = true;
     $('sendMsg').textContent = t('sending');
     api({ action: 'submit', name: $('name').value.trim(), face: face, passport: pass, geo: geo,
           capturedAt: 'face ' + (shotAt.face || '') + ' / passport ' + (shotAt.pass || '') + ' / lang ' + L })
       .then(function (res) {
+        sending = false;
+        if (g0 !== gen) return;
         if (res.ok) {
+          if (kiosk) resetShots(); // 送信できたら、顔と旅券の画像をすぐ画面の裏からも消す
           show('form', false); show('stepCheck', false); $('sendMsg').textContent = '';
           if (res.id) waitFor(res.id); else show('done', true);
         } else {
@@ -450,6 +476,8 @@
           btn.disabled = false;
         }
       }).catch(function () {
+        sending = false;
+        if (g0 !== gen) return;
         $('sendMsg').textContent = t('neterr');
         btn.disabled = false;
       });
@@ -457,11 +485,13 @@
 
   // 送信後：自動照合（通らなければ担当者が確認）が終わるまで「確認中」。10分を過ぎたら電話の案内を出す。
   function waitFor(id) {
-    var started = Date.now(), msg = $('waitMsg');
+    var started = Date.now(), msg = $('waitMsg'), g0 = gen;
     msg.setAttribute('data-i', 'wait'); msg.textContent = t('wait');
     show('waiting', true);
     (function poll() {
+      if (g0 !== gen) return;
       api({ action: 'status', id: id }).then(function (res) {
+        if (g0 !== gen) return;
         var st = res && res.status;
         if (st === 'ok') { show('waiting', false); show('done', true); return; }
         if (st === 'retake') {
@@ -482,22 +512,73 @@
   function resetShots() {
     stopFace(); stopPass(); face = pass = null; shotAt = {};
     ['face', 'pass'].forEach(function (p) {
-      $(p + 'Shot').style.display = 'none'; show(p + 'Start', true); show(p + 'Take', false); show(p + 'Retake', false);
+      $(p + 'Video').srcObject = null; $(p + 'Video').style.display = 'none';
+      $(p + 'Shot').removeAttribute('src'); $(p + 'Shot').style.display = 'none'; show(p + 'Start', true); show(p + 'Take', false); show(p + 'Retake', false);
     });
     refresh();
   }
 
   $('next').onclick = function () {
-    stopFace(); stopPass(); face = pass = null; shotAt = {};
     $('name').value = '';
-    ['face', 'pass'].forEach(function (p) {
-      $(p + 'Shot').style.display = 'none'; show(p + 'Start', true); show(p + 'Take', false); show(p + 'Retake', false);
-    });
-    refresh(); show('done', false); show('stepCheck', true); show('form', false);
+    resetShots(); show('done', false); show('stepCheck', true); show('form', false);
     check();
   };
   $('retry').onclick = check;
-  check();
+  if (kiosk) startKiosk(); else check();
+
+  // 備え付けのタブレット用（/verify?room=TF302&kiosk=1）。
+  // 待ち受け画面 → 言語を押すと撮影へ → 終わるか、しばらく触らないと待ち受けに戻り、氏名と画像を消す。
+  // 待ち受け中も撮影中も、30分ごとに宿のWi-Fiの見張り（beacon.html と同じ知らせ・同じ鍵）を続ける。
+  function startKiosk() {
+    var touched = Date.now(), pingTimer;
+    ['pointerdown', 'keydown', 'input', 'scroll'].forEach(function (e) { document.addEventListener(e, function () { touched = Date.now(); }, true); });
+
+    function toIdle() {
+      gen++; sending = false;
+      $('name').value = ''; $('sendMsg').textContent = ''; resetShots();
+      ['form', 'waiting', 'done', 'offsite', 'nocam'].forEach(function (id) { show(id, false); });
+      show('main', false); show('idle', true);
+      window.scrollTo(0, 0);
+    }
+    Array.prototype.forEach.call($('lang').options, function (o) {
+      var b = document.createElement('button');
+      b.textContent = o.textContent; b.lang = HTML_LANG[o.value];
+      b.onclick = function () {
+        gen++; touched = Date.now(); L = o.value;
+        show('idle', false); show('main', true); show('stepCheck', true);
+        apply(); window.scrollTo(0, 0); check();
+      };
+      $('idleLangs').appendChild(b);
+    });
+    var seen = function (id) { return !$(id).classList.contains('hidden'); };
+    setInterval(function () {
+      if (seen('idle') || sending) return;
+      var limit = seen('done') ? 30000 : seen('waiting') ? 900000 : 180000; // 完了30秒・確認待ち15分・入力の途中3分
+      if (Date.now() - touched > limit) toIdle();
+    }, 5000);
+
+    var key = location.hash.slice(1), ok = /^[\w-]{20,60}$/;
+    try { key = ok.test(key) ? key : localStorage.getItem('beacon_' + room); } catch (e) {}
+    if (!ok.test(key || '')) {
+      key = Array.prototype.map.call(crypto.getRandomValues(new Uint8Array(20)), function (n) { return ('0' + n.toString(16)).slice(-2); }).join('');
+    }
+    try { localStorage.setItem('beacon_' + room, key); } catch (e) {}
+    history.replaceState(null, '', location.pathname + '?room=' + room + '&kiosk=1#' + key);
+    var began = Date.now();
+    var say = function (m, code) { $('bmsg').textContent = room.slice(2) + '　' + m; $('bcode').textContent = code || ''; show('bcode', !!code); };
+    var next = function (ms) { clearTimeout(pingTimer); pingTimer = setTimeout(ping, ms); };
+    function ping() {
+      api({ action: 'beacon', key: key }).then(function (o) {
+        if (o.status === 'on') { say('Wi-Fi ✅ ' + new Date().toLocaleString('ja-JP') + '\nPlease leave this tablet plugged in.'); next(1800000); }
+        else if (o.status === 'wait') { say('水野さんの LINE に届いた番号と同じなら、登録を押してください。', o.code); next(Date.now() - began < 1200000 ? 15000 : 1800000); }
+        else if (o.status === 'other') { say('宿のWi-Fiにつながっていません。部屋のWi-Fiにつないでから、開き直してください。'); next(1800000); }
+        else { say('Wi-Fi：うまくつながりません。1分後にもう一度試します。'); next(60000); }
+      }).catch(function () { say('Wi-Fi：インターネットにつながりません。1分後にもう一度試します。'); next(60000); });
+    }
+    var wake = function () { if (navigator.wakeLock && !document.hidden) navigator.wakeLock.request('screen').catch(function () {}); };
+    document.addEventListener('visibilitychange', function () { if (!document.hidden) { wake(); ping(); } });
+    wake(); toIdle(); say('Wi-Fi…'); ping();
+  }
 })();
 </script>
 </body>
