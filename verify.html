@@ -35,6 +35,10 @@
   #idleLangs button{ margin:0; padding:18px 10px; font-size:19px; background:#f4f1ea; color:#1f2a24; }
   #bcode{ font-size:56px; font-weight:700; letter-spacing:.12em; }
   #bmsg{ font-size:13px; opacity:.75; white-space:pre-line; }
+  #help{ margin-top:14px; font-size:15px; color:var(--ink); }
+  #help a{ color:var(--accent); }
+  #helpQr{ display:block; width:150px; height:150px; margin-top:6px; }
+  #helpQr.hidden{ display:none; }
   footer{ margin-top:24px; font-size:12px; color:var(--sub); line-height:1.7; }
 </style>
 </head>
@@ -122,7 +126,8 @@
 
   <footer>
     <span data-i="privacy"></span> <span data-i="aiNote"></span><br>
-    NOMAD松戸宿　+81 80-5989-3393
+    NOMAD松戸宿
+    <div id="help"><b data-i="helpT"></b><br><a id="helpLink" href="/help">nomadmatsudo.com/help</a><svg id="helpQr" class="hidden" viewBox="0 0 33 33" role="img" aria-label="nomadmatsudo.com/help" shape-rendering="crispEdges"><path fill="#fff" d="M0 0h33v33H0z"/><path d="M2 2h7v1h-7zM10 2h1v1h-1zM12 2h5v1h-5zM18 2h3v1h-3zM24 2h7v1h-7zM2 3h1v1h-1zM8 3h1v1h-1zM11 3h7v1h-7zM19 3h1v1h-1zM21 3h1v1h-1zM24 3h1v1h-1zM30 3h1v1h-1zM2 4h1v1h-1zM4 4h3v1h-3zM8 4h1v1h-1zM11 4h1v1h-1zM13 4h2v1h-2zM16 4h1v1h-1zM19 4h3v1h-3zM24 4h1v1h-1zM26 4h3v1h-3zM30 4h1v1h-1zM2 5h1v1h-1zM4 5h3v1h-3zM8 5h1v1h-1zM10 5h1v1h-1zM12 5h1v1h-1zM14 5h1v1h-1zM20 5h1v1h-1zM24 5h1v1h-1zM26 5h3v1h-3zM30 5h1v1h-1zM2 6h1v1h-1zM4 6h3v1h-3zM8 6h1v1h-1zM10 6h5v1h-5zM19 6h2v1h-2zM24 6h1v1h-1zM26 6h3v1h-3zM30 6h1v1h-1zM2 7h1v1h-1zM8 7h1v1h-1zM10 7h1v1h-1zM12 7h1v1h-1zM14 7h1v1h-1zM18 7h1v1h-1zM21 7h2v1h-2zM24 7h1v1h-1zM30 7h1v1h-1zM2 8h7v1h-7zM10 8h1v1h-1zM12 8h1v1h-1zM14 8h1v1h-1zM16 8h1v1h-1zM18 8h1v1h-1zM20 8h1v1h-1zM22 8h1v1h-1zM24 8h7v1h-7zM10 9h2v1h-2zM13 9h1v1h-1zM15 9h1v1h-1zM17 9h6v1h-6zM2 10h1v1h-1zM6 10h1v1h-1zM8 10h5v1h-5zM14 10h2v1h-2zM19 10h2v1h-2zM22 10h6v1h-6zM30 10h1v1h-1zM2 11h1v1h-1zM4 11h4v1h-4zM10 11h4v1h-4zM15 11h2v1h-2zM18 11h3v1h-3zM22 11h1v1h-1zM24 11h7v1h-7zM2 12h3v1h-3zM8 12h3v1h-3zM13 12h1v1h-1zM18 12h1v1h-1zM20 12h1v1h-1zM22 12h1v1h-1zM24 12h1v1h-1zM30 12h1v1h-1zM2 13h1v1h-1zM5 13h2v1h-2zM9 13h2v1h-2zM13 13h2v1h-2zM16 13h1v1h-1zM19 13h7v1h-7zM27 13h1v1h-1zM29 13h2v1h-2zM6 14h1v1h-1zM8 14h1v1h-1zM10 14h4v1h-4zM15 14h5v1h-5zM22 14h2v1h-2zM29 14h1v1h-1zM6 15h1v1h-1zM9 15h1v1h-1zM11 15h4v1h-4zM19 15h2v1h-2zM24 15h7v1h-7zM2 16h4v1h-4zM8 16h3v1h-3zM13 16h1v1h-1zM15 16h3v1h-3zM19 16h1v1h-1zM27 16h2v1h-2zM30 16h1v1h-1zM2 17h2v1h-2zM5 17h1v1h-1zM7 17h1v1h-1zM9 17h1v1h-1zM11 17h1v1h-1zM15 17h1v1h-1zM17 17h3v1h-3zM22 17h1v1h-1zM24 17h1v1h-1zM26 17h1v1h-1zM29 17h2v1h-2zM3 18h1v1h-1zM5 18h1v1h-1zM7 18h2v1h-2zM12 18h1v1h-1zM15 18h1v1h-1zM19 18h1v1h-1zM21 18h3v1h-3zM29 18h1v1h-1zM2 19h2v1h-2zM5 19h3v1h-3zM10 19h1v1h-1zM15 19h2v1h-2zM18 19h1v1h-1zM20 19h1v1h-1zM24 19h4v1h-4zM29 19h2v1h-2zM6 20h5v1h-5zM12 20h1v1h-1zM18 20h3v1h-3zM22 20h3v1h-3zM26 20h1v1h-1zM28 20h1v1h-1zM30 20h1v1h-1zM5 21h3v1h-3zM10 21h1v1h-1zM12 21h3v1h-3zM16 21h1v1h-1zM19 21h2v1h-2zM22 21h1v1h-1zM24 21h1v1h-1zM26 21h1v1h-1zM29 21h2v1h-2zM2 22h2v1h-2zM5 22h4v1h-4zM10 22h2v1h-2zM14 22h6v1h-6zM21 22h7v1h-7zM30 22h1v1h-1zM10 23h1v1h-1zM12 23h2v1h-2zM19 23h2v1h-2zM22 23h1v1h-1zM26 23h1v1h-1zM30 23h1v1h-1zM2 24h7v1h-7zM10 24h1v1h-1zM15 24h3v1h-3zM19 24h4v1h-4zM24 24h1v1h-1zM26 24h3v1h-3zM30 24h1v1h-1zM2 25h1v1h-1zM8 25h1v1h-1zM11 25h1v1h-1zM13 25h3v1h-3zM17 25h3v1h-3zM21 25h2v1h-2zM26 25h1v1h-1zM30 25h1v1h-1zM2 26h1v1h-1zM4 26h3v1h-3zM8 26h1v1h-1zM10 26h2v1h-2zM13 26h1v1h-1zM15 26h1v1h-1zM19 26h1v1h-1zM21 26h7v1h-7zM29 26h2v1h-2zM2 27h1v1h-1zM4 27h3v1h-3zM8 27h1v1h-1zM11 27h2v1h-2zM16 27h1v1h-1zM18 27h1v1h-1zM23 27h1v1h-1zM29 27h1v1h-1zM2 28h1v1h-1zM4 28h3v1h-3zM8 28h1v1h-1zM12 28h2v1h-2zM15 28h1v1h-1zM18 28h2v1h-2zM27 28h4v1h-4zM2 29h1v1h-1zM8 29h1v1h-1zM12 29h1v1h-1zM14 29h3v1h-3zM19 29h1v1h-1zM21 29h2v1h-2zM24 29h4v1h-4zM29 29h2v1h-2zM2 30h7v1h-7zM10 30h2v1h-2zM13 30h1v1h-1zM15 30h3v1h-3zM20 30h1v1h-1zM22 30h1v1h-1zM25 30h1v1h-1zM27 30h1v1h-1zM29 30h1v1h-1z"/></svg></div>
   </footer>
 </main>
 
@@ -148,7 +153,7 @@
       submit: '送信', sending: '送信中…',
       subOff: '宿のWi-Fiに接続されていません。Wi-Fiにつないで、もう一度送信してください。',
       subErr: '送信できませんでした。もう一度お試しください。',
-      wait: '確認しています。このままお待ちください（通常1〜2分）。', waitLong: '確認に時間がかかっています。この画面は閉じて、そのままお過ごしください。撮り直しが必要な場合は、予約サイトのメッセージまたはメールでご連絡します。お急ぎの場合は SMS（+81 80-5989-3393）へお送りください。', retakeAsk: '写真をもう一度撮ってください（お顔と、パスポートの写真のページがはっきり写るように）。', aiNote: '照合のため、画像と入力したお名前をAIの照合サービス（Anthropic社）に、画像を顔照合サービス（Amazon Web Services社）に送ることがあります。画像は海外のサーバーで処理されることがあります。どちらもAIの学習には使われません。',
+      wait: '確認しています。このままお待ちください（通常1〜2分）。', helpT: '困ったときは（AIとスタッフが答えます）', helpK: '困ったときは：お手元のスマホで読み取ってください（AIとスタッフが答えます）', waitLong: '確認に時間がかかっています。この画面は閉じて、そのままお過ごしください。撮り直しが必要な場合は、予約サイトのメッセージまたはメールでご連絡します。お急ぎの場合は、この画面の下の「困ったときは」からご連絡ください。', retakeAsk: '写真をもう一度撮ってください（お顔と、パスポートの写真のページがはっきり写るように）。', aiNote: '照合のため、画像と入力したお名前をAIの照合サービス（Anthropic社）に、画像を顔照合サービス（Amazon Web Services社）に送ることがあります。画像は海外のサーバーで処理されることがあります。どちらもAIの学習には使われません。',
       done: '確認できました。ありがとうございます。',
       nextNote: '同じお部屋に、ほかにも日本国籍ではない方がいる場合は、お一人ずつ続けてください。', next: '次の方',
       privacy: '撮影した画像は、住宅宿泊事業法に基づく本人確認と宿泊者名簿のためだけに、住宅宿泊管理業者（水野進矢／国土交通大臣(01)第F06176号）が3年間保管し、その後削除します。'
@@ -171,7 +176,7 @@
       submit: 'Submit', sending: 'Sending…',
       subOff: 'You are not on the hotel Wi-Fi. Please connect and submit again.',
       subErr: 'Could not send. Please try again.',
-      wait: 'Checking now. Please wait on this screen (usually 1–2 minutes).', waitLong: 'This is taking longer than usual. You can close this screen and enjoy your stay. If we need new photos, we will contact you through your booking site messages or by email. If it is urgent, please send an SMS to +81 80-5989-3393.', retakeAsk: 'Please take the photos again (your face, and the passport photo page, clearly visible).', aiNote: 'To compare the photos, we may send them and the name you entered to an AI verification service (Anthropic), and the photos to a face comparison service (Amazon Web Services). They may be processed on servers outside Japan. Neither uses them for AI training.',
+      wait: 'Checking now. Please wait on this screen (usually 1–2 minutes).', helpT: 'Need help? (AI and our staff will answer)', helpK: 'Need help? Scan with your phone (AI and our staff will answer)', waitLong: 'This is taking longer than usual. You can close this screen and enjoy your stay. If we need new photos, we will contact you through your booking site messages or by email. If it is urgent, please contact us from “Need help?” at the bottom of this screen.', retakeAsk: 'Please take the photos again (your face, and the passport photo page, clearly visible).', aiNote: 'To compare the photos, we may send them and the name you entered to an AI verification service (Anthropic), and the photos to a face comparison service (Amazon Web Services). They may be processed on servers outside Japan. Neither uses them for AI training.',
       done: 'Verified. Thank you!',
       nextNote: 'If another guest in your room is not a Japanese national, please continue for each person.', next: 'Next guest',
       privacy: "Your photos are kept only for identity verification and the guest register required by Japan's Private Lodging Business Act, by the registered management operator (Shinya Mizuno, MLIT Reg. No. (01) F06176), for 3 years and then deleted."
@@ -194,7 +199,7 @@
       submit: '提交', sending: '正在提交…',
       subOff: '未连接住宿Wi-Fi。请连接Wi-Fi后再次提交。',
       subErr: '提交失败，请重试。',
-      wait: '正在确认，请在此页面稍候（通常1–2分钟）。', waitLong: '确认需要一些时间。您可以关闭此页面，安心入住。如需重新拍摄，我们会通过预订网站的消息或电子邮件与您联系。如有急事，请发送短信至 +81 80-5989-3393。', retakeAsk: '请重新拍摄（脸部和护照照片页需清晰可见）。', aiNote: '为进行比对，照片和您输入的姓名可能会发送至AI比对服务（Anthropic公司），照片可能会发送至人脸比对服务（Amazon Web Services公司）。照片可能在日本境外的服务器上处理。两家公司均不会将其用于AI训练。',
+      wait: '正在确认，请在此页面稍候（通常1–2分钟）。', helpT: '需要帮助（AI和工作人员会回答）', helpK: '需要帮助：请用手机扫描（AI和工作人员会回答）', waitLong: '确认需要一些时间。您可以关闭此页面，安心入住。如需重新拍摄，我们会通过预订网站的消息或电子邮件与您联系。如有急事，请通过本页面下方的“需要帮助”联系我们。', retakeAsk: '请重新拍摄（脸部和护照照片页需清晰可见）。', aiNote: '为进行比对，照片和您输入的姓名可能会发送至AI比对服务（Anthropic公司），照片可能会发送至人脸比对服务（Amazon Web Services公司）。照片可能在日本境外的服务器上处理。两家公司均不会将其用于AI训练。',
       done: '确认完成，谢谢！',
       nextNote: '如同一房间还有其他非日本国籍的住客，请逐一继续操作。', next: '下一位',
       privacy: '照片仅用于日本《住宅宿泊事业法》规定的身份确认和住客名册，由住宅宿泊管理业者（水野进矢／国土交通大臣(01)第F06176号）保管3年后删除。'
@@ -217,7 +222,7 @@
       submit: '送出', sending: '送出中…',
       subOff: '尚未連上住宿Wi-Fi。請連上Wi-Fi後再次送出。',
       subErr: '無法送出，請再試一次。',
-      wait: '正在確認，請在此頁面稍候（通常1–2分鐘）。', waitLong: '確認需要一些時間。您可以關閉此頁面，安心入住。如需重新拍攝，我們會透過訂房網站的訊息或電子郵件與您聯絡。如有急事，請傳送簡訊至 +81 80-5989-3393。', retakeAsk: '請重新拍攝（臉部和護照照片頁需清晰可見）。', aiNote: '為進行比對，照片和您輸入的姓名可能會傳送至AI比對服務（Anthropic公司），照片可能會傳送至臉部比對服務（Amazon Web Services公司）。照片可能在日本境外的伺服器上處理。兩家公司均不會將其用於AI訓練。',
+      wait: '正在確認，請在此頁面稍候（通常1–2分鐘）。', helpT: '需要協助（AI與工作人員會回答）', helpK: '需要協助：請用手機掃描（AI與工作人員會回答）', waitLong: '確認需要一些時間。您可以關閉此頁面，安心入住。如需重新拍攝，我們會透過訂房網站的訊息或電子郵件與您聯絡。如有急事，請透過本頁面下方的「需要協助」與我們聯絡。', retakeAsk: '請重新拍攝（臉部和護照照片頁需清晰可見）。', aiNote: '為進行比對，照片和您輸入的姓名可能會傳送至AI比對服務（Anthropic公司），照片可能會傳送至臉部比對服務（Amazon Web Services公司）。照片可能在日本境外的伺服器上處理。兩家公司均不會將其用於AI訓練。',
       done: '確認完成，謝謝！',
       nextNote: '如同房間還有其他非日本國籍的房客，請逐一繼續操作。', next: '下一位',
       privacy: '照片僅用於日本《住宅宿泊事業法》規定的身分確認與住宿者名冊，由住宅宿泊管理業者（水野進矢／國土交通大臣(01)第F06176號）保管3年後刪除。'
@@ -240,7 +245,7 @@
       submit: '보내기', sending: '보내는 중…',
       subOff: '숙소 Wi-Fi에 연결되어 있지 않습니다. Wi-Fi에 연결한 후 다시 보내 주세요.',
       subErr: '보내지 못했습니다. 다시 시도해 주세요.',
-      wait: '확인 중입니다. 이 화면에서 잠시 기다려 주세요(보통 1~2분).', waitLong: '확인에 시간이 걸리고 있습니다. 이 화면은 닫고 편하게 지내셔도 됩니다. 다시 촬영이 필요한 경우 예약 사이트 메시지 또는 이메일로 연락드리겠습니다. 급하신 경우 +81 80-5989-3393 으로 문자(SMS)를 보내 주세요.', retakeAsk: '사진을 다시 찍어 주세요(얼굴과 여권 사진 페이지가 선명하게 보이도록).', aiNote: '사진 대조를 위해 사진과 입력하신 이름을 AI 대조 서비스(Anthropic사)로, 사진을 얼굴 대조 서비스(Amazon Web Services사)로 보낼 수 있습니다. 사진은 일본 국외 서버에서 처리될 수 있습니다. 두 회사 모두 AI 학습에 사용하지 않습니다.',
+      wait: '확인 중입니다. 이 화면에서 잠시 기다려 주세요(보통 1~2분).', helpT: '도움이 필요할 때 (AI와 직원이 답변합니다)', helpK: '도움이 필요할 때: 휴대폰으로 스캔해 주세요 (AI와 직원이 답변합니다)', waitLong: '확인에 시간이 걸리고 있습니다. 이 화면은 닫고 편하게 지내셔도 됩니다. 다시 촬영이 필요한 경우 예약 사이트 메시지 또는 이메일로 연락드리겠습니다. 급하신 경우 이 화면 아래의 ‘도움이 필요할 때’로 연락해 주세요.', retakeAsk: '사진을 다시 찍어 주세요(얼굴과 여권 사진 페이지가 선명하게 보이도록).', aiNote: '사진 대조를 위해 사진과 입력하신 이름을 AI 대조 서비스(Anthropic사)로, 사진을 얼굴 대조 서비스(Amazon Web Services사)로 보낼 수 있습니다. 사진은 일본 국외 서버에서 처리될 수 있습니다. 두 회사 모두 AI 학습에 사용하지 않습니다.',
       done: '확인되었습니다. 감사합니다!',
       nextNote: '같은 객실에 일본 국적이 아닌 분이 더 계시면 한 분씩 계속 진행해 주세요.', next: '다음 분',
       privacy: '촬영한 사진은 일본 「주택숙박사업법」에 따른 본인 확인 및 숙박자 명부 목적으로만 주택숙박관리업자(미즈노 신야／국토교통대신(01)제F06176호)가 3년간 보관한 후 삭제합니다.'
@@ -263,7 +268,7 @@
       submit: 'Enviar', sending: 'Enviando…',
       subOff: 'No está conectado al Wi-Fi del alojamiento. Conéctese y envíe de nuevo.',
       subErr: 'No se pudo enviar. Inténtelo de nuevo.',
-      wait: 'Verificando. Espere en esta pantalla (normalmente 1–2 minutos).', waitLong: 'Está tardando más de lo habitual. Puede cerrar esta pantalla y disfrutar de su estancia. Si necesitamos nuevas fotos, le escribiremos por los mensajes del sitio de reservas o por correo electrónico. Si es urgente, envíe un SMS al +81 80-5989-3393.', retakeAsk: 'Vuelva a tomar las fotos (su cara y la página de la foto del pasaporte, bien visibles).', aiNote: 'Para comparar las fotos, podemos enviarlas junto con el nombre introducido a un servicio de verificación con IA (Anthropic), y las fotos a un servicio de comparación facial (Amazon Web Services). Pueden procesarse en servidores fuera de Japón. Ninguno las usa para entrenar IA.',
+      wait: 'Verificando. Espere en esta pantalla (normalmente 1–2 minutos).', helpT: '¿Necesita ayuda? (Responden la IA y nuestro personal)', helpK: '¿Necesita ayuda? Escanee con su teléfono (responden la IA y nuestro personal)', waitLong: 'Está tardando más de lo habitual. Puede cerrar esta pantalla y disfrutar de su estancia. Si necesitamos nuevas fotos, le escribiremos por los mensajes del sitio de reservas o por correo electrónico. Si es urgente, contáctenos desde «¿Necesita ayuda?», al final de esta pantalla.', retakeAsk: 'Vuelva a tomar las fotos (su cara y la página de la foto del pasaporte, bien visibles).', aiNote: 'Para comparar las fotos, podemos enviarlas junto con el nombre introducido a un servicio de verificación con IA (Anthropic), y las fotos a un servicio de comparación facial (Amazon Web Services). Pueden procesarse en servidores fuera de Japón. Ninguno las usa para entrenar IA.',
       done: 'Verificación completada. ¡Gracias!',
       nextNote: 'Si hay otro huésped sin nacionalidad japonesa en su habitación, continúe con cada persona.', next: 'Siguiente huésped',
       privacy: 'Las fotos se conservan solo para la verificación de identidad y el registro de huéspedes que exige la Ley de Alojamiento Privado de Japón, a cargo del gestor registrado (Shinya Mizuno, n.º de registro MLIT (01) F06176), durante 3 años y luego se eliminan.'
@@ -286,7 +291,7 @@
       submit: 'Envoyer', sending: 'Envoi…',
       subOff: "Vous n'êtes pas connecté au Wi-Fi de l'hébergement. Connectez-vous et renvoyez.",
       subErr: "L'envoi a échoué. Veuillez réessayer.",
-      wait: 'Vérification en cours. Veuillez patienter sur cet écran (1 à 2 minutes en général).', waitLong: 'Cela prend plus de temps que prévu. Vous pouvez fermer cet écran et profiter de votre séjour. Si de nouvelles photos sont nécessaires, nous vous contacterons via la messagerie du site de réservation ou par e-mail. En cas d’urgence, envoyez un SMS au +81 80-5989-3393.', retakeAsk: 'Veuillez reprendre les photos (votre visage et la page photo du passeport, bien lisibles).', aiNote: 'Pour comparer les photos, nous pouvons les envoyer avec le nom saisi à un service de vérification par IA (Anthropic), et les photos à un service de comparaison faciale (Amazon Web Services). Elles peuvent être traitées sur des serveurs hors du Japon. Aucun des deux ne les utilise pour entraîner une IA.',
+      wait: 'Vérification en cours. Veuillez patienter sur cet écran (1 à 2 minutes en général).', helpT: 'Besoin d’aide ? (L’IA et notre équipe répondent)', helpK: 'Besoin d’aide ? Scannez avec votre téléphone (l’IA et notre équipe répondent)', waitLong: 'Cela prend plus de temps que prévu. Vous pouvez fermer cet écran et profiter de votre séjour. Si de nouvelles photos sont nécessaires, nous vous contacterons via la messagerie du site de réservation ou par e-mail. En cas d’urgence, contactez-nous via « Besoin d’aide ? » en bas de cet écran.', retakeAsk: 'Veuillez reprendre les photos (votre visage et la page photo du passeport, bien lisibles).', aiNote: 'Pour comparer les photos, nous pouvons les envoyer avec le nom saisi à un service de vérification par IA (Anthropic), et les photos à un service de comparaison faciale (Amazon Web Services). Elles peuvent être traitées sur des serveurs hors du Japon. Aucun des deux ne les utilise pour entraîner une IA.',
       done: 'Vérification terminée. Merci !',
       nextNote: "Si un autre voyageur de votre chambre n'a pas la nationalité japonaise, continuez pour chaque personne.", next: 'Personne suivante',
       privacy: "Les photos sont conservées uniquement pour la vérification d'identité et le registre des voyageurs exigés par la loi japonaise sur l'hébergement privé, par le gestionnaire agréé (Shinya Mizuno, n° d'enregistrement MLIT (01) F06176), pendant 3 ans, puis supprimées."
@@ -309,7 +314,7 @@
       submit: 'Senden', sending: 'Wird gesendet…',
       subOff: 'Sie sind nicht mit dem WLAN der Unterkunft verbunden. Bitte verbinden und erneut senden.',
       subErr: 'Senden fehlgeschlagen. Bitte erneut versuchen.',
-      wait: 'Wird geprüft. Bitte warten Sie auf diesem Bildschirm (meist 1–2 Minuten).', waitLong: 'Es dauert länger als üblich. Sie können diesen Bildschirm schließen und Ihren Aufenthalt genießen. Falls neue Fotos nötig sind, melden wir uns über die Nachrichten der Buchungsseite oder per E-Mail. In dringenden Fällen senden Sie bitte eine SMS an +81 80-5989-3393.', retakeAsk: 'Bitte nehmen Sie die Fotos erneut auf (Gesicht und Passbildseite gut erkennbar).', aiNote: 'Zum Abgleich können die Fotos und der eingegebene Name an einen KI-Prüfdienst (Anthropic) und die Fotos an einen Gesichtsabgleichsdienst (Amazon Web Services) gesendet werden. Die Verarbeitung kann auf Servern außerhalb Japans erfolgen. Keiner von beiden nutzt sie zum KI-Training.',
+      wait: 'Wird geprüft. Bitte warten Sie auf diesem Bildschirm (meist 1–2 Minuten).', helpT: 'Brauchen Sie Hilfe? (KI und unser Team antworten)', helpK: 'Brauchen Sie Hilfe? Bitte mit dem Handy scannen (KI und unser Team antworten)', waitLong: 'Es dauert länger als üblich. Sie können diesen Bildschirm schließen und Ihren Aufenthalt genießen. Falls neue Fotos nötig sind, melden wir uns über die Nachrichten der Buchungsseite oder per E-Mail. In dringenden Fällen kontaktieren Sie uns bitte über „Brauchen Sie Hilfe?“ unten auf dieser Seite.', retakeAsk: 'Bitte nehmen Sie die Fotos erneut auf (Gesicht und Passbildseite gut erkennbar).', aiNote: 'Zum Abgleich können die Fotos und der eingegebene Name an einen KI-Prüfdienst (Anthropic) und die Fotos an einen Gesichtsabgleichsdienst (Amazon Web Services) gesendet werden. Die Verarbeitung kann auf Servern außerhalb Japans erfolgen. Keiner von beiden nutzt sie zum KI-Training.',
       done: 'Bestätigt. Vielen Dank!',
       nextNote: 'Wenn ein weiterer Gast in Ihrem Zimmer keine japanische Staatsangehörigkeit hat, fahren Sie bitte für jede Person fort.', next: 'Nächster Gast',
       privacy: 'Die Fotos werden nur für die Identitätsprüfung und das Gästeregister nach dem japanischen Gesetz über private Unterkünfte vom registrierten Verwalter (Shinya Mizuno, MLIT-Reg.-Nr. (01) F06176) 3 Jahre lang aufbewahrt und danach gelöscht.'
@@ -332,7 +337,7 @@
       submit: 'ส่ง', sending: 'กำลังส่ง…',
       subOff: 'คุณไม่ได้เชื่อมต่อ Wi-Fi ของที่พัก กรุณาเชื่อมต่อแล้วส่งอีกครั้ง',
       subErr: 'ส่งไม่สำเร็จ กรุณาลองอีกครั้ง',
-      wait: 'กำลังตรวจสอบ กรุณารอที่หน้านี้ (ปกติ 1–2 นาที)', waitLong: 'ใช้เวลานานกว่าปกติ ท่านสามารถปิดหน้านี้และพักผ่อนได้ตามสบาย หากต้องถ่ายรูปใหม่ เราจะติดต่อผ่านข้อความของเว็บไซต์ที่จองหรืออีเมล หากเร่งด่วน กรุณาส่ง SMS มาที่ +81 80-5989-3393', retakeAsk: 'กรุณาถ่ายรูปใหม่ (ใบหน้าและหน้ารูปถ่ายในหนังสือเดินทางต้องเห็นชัดเจน)', aiNote: 'เพื่อเปรียบเทียบรูปถ่าย เราอาจส่งรูปและชื่อที่ท่านกรอกไปยังบริการตรวจสอบด้วย AI (Anthropic) และส่งรูปไปยังบริการเปรียบเทียบใบหน้า (Amazon Web Services) รูปอาจถูกประมวลผลบนเซิร์ฟเวอร์นอกประเทศญี่ปุ่น ทั้งสองบริษัทไม่นำรูปไปใช้ฝึก AI',
+      wait: 'กำลังตรวจสอบ กรุณารอที่หน้านี้ (ปกติ 1–2 นาที)', helpT: 'ต้องการความช่วยเหลือ (AI และพนักงานจะตอบ)', helpK: 'ต้องการความช่วยเหลือ: สแกนด้วยโทรศัพท์ของท่าน (AI และพนักงานจะตอบ)', waitLong: 'ใช้เวลานานกว่าปกติ ท่านสามารถปิดหน้านี้และพักผ่อนได้ตามสบาย หากต้องถ่ายรูปใหม่ เราจะติดต่อผ่านข้อความของเว็บไซต์ที่จองหรืออีเมล หากเร่งด่วน กรุณาติดต่อเราจาก “ต้องการความช่วยเหลือ” ด้านล่างของหน้านี้', retakeAsk: 'กรุณาถ่ายรูปใหม่ (ใบหน้าและหน้ารูปถ่ายในหนังสือเดินทางต้องเห็นชัดเจน)', aiNote: 'เพื่อเปรียบเทียบรูปถ่าย เราอาจส่งรูปและชื่อที่ท่านกรอกไปยังบริการตรวจสอบด้วย AI (Anthropic) และส่งรูปไปยังบริการเปรียบเทียบใบหน้า (Amazon Web Services) รูปอาจถูกประมวลผลบนเซิร์ฟเวอร์นอกประเทศญี่ปุ่น ทั้งสองบริษัทไม่นำรูปไปใช้ฝึก AI',
       done: 'ยืนยันเรียบร้อยแล้ว ขอบคุณ',
       nextNote: 'หากมีผู้เข้าพักคนอื่นในห้องที่ไม่ได้ถือสัญชาติญี่ปุ่น กรุณาทำต่อทีละคน', next: 'คนถัดไป',
       privacy: 'รูปถ่ายจะถูกเก็บไว้เพื่อการยืนยันตัวตนและทะเบียนผู้เข้าพักตามกฎหมายธุรกิจที่พักส่วนบุคคลของญี่ปุ่นเท่านั้น โดยผู้จัดการที่ได้รับการจดทะเบียน (Shinya Mizuno หมายเลขทะเบียน MLIT (01) F06176) เป็นเวลา 3 ปี แล้วจึงลบทิ้ง'
@@ -530,6 +535,9 @@
   // 待ち受け画面 → 言語を押すと撮影へ → 終わるか、しばらく触らないと待ち受けに戻り、氏名と画像を消す。
   // 待ち受け中も撮影中も、30分ごとに宿のWi-Fiの見張り（beacon.html と同じ知らせ・同じ鍵）を続ける。
   function startKiosk() {
+    // 備え付けの端末では、/help へ移ると撮影の画面に戻れなくなるので、リンクの代わりにQRを出す
+    show('helpLink', false); show('helpQr', true);
+    document.querySelector('#help [data-i]').setAttribute('data-i', 'helpK');
     var touched = Date.now(), pingTimer;
     ['pointerdown', 'keydown', 'input', 'scroll'].forEach(function (e) { document.addEventListener(e, function () { touched = Date.now(); }, true); });
 
